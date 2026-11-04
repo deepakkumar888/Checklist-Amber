@@ -41,9 +41,4 @@ An interactive, responsive compliance web application designed strictly for **Pa
 
 ---
 
-## 🚀 How to Run for Your Demo
 
-Simply double-click:
-📁 [**`d:\Checklist\index.html`**](file:///d:/Checklist/index.html)
-
-No server or database setup is needed to demonstrate it tomorrow. Everything runs smoothly in Google Chrome or Microsoft Edge.
