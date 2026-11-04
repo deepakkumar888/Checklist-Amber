@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amber Enterprises — Daily Infrastructure Compliance Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-navy: #0f2744;
+      --secondary-navy: #1b3d68;
+      --accent-blue: #0284c7;
+      --border-color: #cbd5e1;
+      --border-dark: #334155;
+      --table-header-bg: #0f2744;
+      --table-header-color: #ffffff;
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      
+      --status-ok-bg: #dcfce7;
+      --status-ok-text: #15803d;
+      --status-ok-border: #86efac;
+
+      --status-ng-bg: #fee2e2;
+      --status-ng-text: #b91c1c;
+      --status-ng-border: #fca5a5;
+
+      --status-nr-bg: #f1f5f9;
+      --status-nr-text: #475569;
+      --status-nr-border: #cbd5e1;
+
+      --status-maint-bg: #fef3c7;
+      --status-maint-text: #b45309;
+      --status-maint-border: #fcd34d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: #0f172a;
+      line-height: 1.4;
+      font-size: 13px;
+      padding: 24px 16px;
+    }
+
+    .app-container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Top Action Bar */
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-navy);
+      color: #ffffff;
+      border-color: var(--primary-navy);
+      box-shadow: 0 2px 4px rgba(15, 39, 68, 0.2);
+    }
+
+    .tab-btn .badge-count {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 11px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #0f2744;
+    }
+    .tab-btn.active .badge-count {
+      background: #ffffff;
+      color: var(--primary-navy);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .action-btn-primary {
+      background: var(--accent-blue);
+      color: white;
+    }
+    .action-btn-primary:hover {
+      background: #0369a1;
+    }
+
+    .action-btn-secondary {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .action-btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .action-btn-success {
+      background: #15803d;
+      color: white;
+    }
+    .action-btn-success:hover {
+      background: #166534;
+    }
+
+    .action-btn-history {
+      background: #f3e8ff;
+      border-color: #d8b4fe;
+      color: #6b21a8;
+      font-weight: 700;
+    }
+    .action-btn-history:hover {
+      background: #e9d5ff;
+    }
+
+    /* Document Sheet (PDF-identical styling) */
+    .document-sheet {
+      background: #ffffff;
+      border: 1.5px solid var(--border-dark);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      padding: 24px;
+      border-radius: 2px;
+    }
+
+    /* Document Header */
+    .doc-header {
+      display: grid;
+      grid-template-columns: 280px 1fr 240px;
+      border-bottom: 2px solid var(--border-dark);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .company-brand h1 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      text-transform: uppercase;
+    }
+    .company-brand h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 1px;
+    }
+    .company-brand .dept {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .doc-title-block {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .doc-title-block h2 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--primary-navy);
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .doc-title-block .subtitle {
+      font-size: 11px;
+      color: #475569;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .doc-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .doc-meta-table td {
+      border: 1px solid #94a3b8;
+      padding: 3px 6px;
+    }
+    .doc-meta-table td.label {
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      width: 70px;
+    }
+    .doc-meta-table td.val {
+      font-family: 'JetBrains Mono', monospace;
+      color: #0f172a;
+      font-size: 10.5px;
+    }
+
+    /* Section Styles */
+    .section-block {
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary-navy);
+      border-bottom: 1.5px solid var(--border-dark);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    /* Info Grid */
+    .info-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      border: 1px solid var(--border-color);
+    }
+    .info-grid-table td {
+      border: 1px solid var(--border-color);
+      padding: 5px 8px;
+      vertical-align: middle;
+    }
+    .info-grid-table td.lbl {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      width: 18%;
+    }
+    .info-grid-table td.val {
+      width: 32%;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-family: inherit;
+      color: #0f172a;
+      background: #fff;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .status-badge.compliant {
+      background: var(--status-ok-bg);
+      color: var(--status-ok-text);
+      border: 1px solid var(--status-ok-border);
+    }
+    .status-badge.attention {
+      background: var(--status-maint-bg);
+      color: var(--status-maint-text);
+      border: 1px solid var(--status-maint-border);
+    }
+    .status-badge.noncompliant {
+      background: var(--status-ng-bg);
+      color: var(--status-ng-text);
+      border: 1px solid var(--status-ng-border);
+    }
+
+    /* Summary & Audit Score */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-dark);
+      background: #ffffff;
+      text-align: center;
+    }
+    .summary-box {
+      padding: 8px 10px;
+      border-right: 1px solid var(--border-dark);
+    }
+    .summary-box:last-child {
+      border-right: none;
+    }
+    .summary-box .title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .summary-box .count {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .summary-box.passed .count {
+      color: #16a34a;
+    }
+    .summary-box.issues .count {
+      color: #dc2626;
+    }
+    .summary-box.pending .count {
+      color: #64748b;
+    }
+
+    /* Inspection Register Table */
+    .inspection-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      border: 1px solid var(--border-dark);
+    }
+    .inspection-table th {
+      background: var(--table-header-bg);
+      color: var(--table-header-color);
+      padding: 6px 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      border: 1px solid #334155;
+      text-align: left;
+    }
+    .inspection-table td {
+      border: 1px solid var(--border-color);
+      padding: 6px 8px;
+      vertical-align: top;
+      background: #ffffff;
+    }
+    .inspection-table tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    .col-num {
+      width: 32px;
+      text-align: center;
+      font-weight: 700;
+      color: #475569;
+    }
+    .col-cat {
+      width: 95px;
+      font-weight: 600;
+      color: #334155;
+      font-size: 11px;
+    }
+    .col-item {
+      min-width: 260px;
+    }
+    .item-job {
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+      font-size: 12px;
+    }
+    .item-threshold {
+      font-size: 10.5px;
+      color: #475569;
+      margin-top: 3px;
+      font-style: italic;
+    }
+    .col-status {
+      width: 215px;
+    }
+    .col-severity {
+      width: 75px;
+      text-align: center;
+    }
+    .col-obs {
+      min-width: 130px;
+    }
+    .col-action {
+      min-width: 90px;
+    }
+    .col-photo {
+      width: 75px;
+      text-align: center;
+    }
+
+    /* Status Toggle Group */
+    .status-toggle-group {
+      display: flex;
+      gap: 3px;
+      flex-wrap: nowrap;
+    }
+    .toggle-btn {
+      flex: 1;
+      padding: 4px 4px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      transition: all 0.1s ease;
+      white-space: nowrap;
+    }
+    .toggle-btn:hover {
+      border-color: #94a3b8;
+    }
+
+    .toggle-btn.btn-ok.active {
+      background: var(--status-ok-bg);
+      color: var(--status-ok-text);
+      border-color: var(--status-ok-border);
+      box-shadow: 0 0 0 1px var(--status-ok-text);
+    }
+    .toggle-btn.btn-ng.active {
+      background: var(--status-ng-bg);
+      color: var(--status-ng-text);
+      border-color: var(--status-ng-border);
+      box-shadow: 0 0 0 1px var(--status-ng-text);
+    }
+    .toggle-btn.btn-nr.active {
+      background: var(--status-nr-bg);
+      color: var(--status-nr-text);
+      border-color: var(--status-nr-border);
+      box-shadow: 0 0 0 1px var(--status-nr-text);
+    }
+    .toggle-btn.btn-maint.active {
+      background: var(--status-maint-bg);
+      color: var(--status-maint-text);
+      border-color: var(--status-maint-border);
+      box-shadow: 0 0 0 1px var(--status-maint-text);
+    }
+
+    .badge-severity {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-critical {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #f87171;
+    }
+    .badge-medium {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .badge-low {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .cell-input {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 3px;
+      padding: 3px 5px;
+      font-size: 11px;
+      font-family: inherit;
+    }
+    .cell-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: #f0f9ff;
+    }
+
+    /* Photo Upload / View */
+    .photo-btn {
+      font-size: 10px;
+      padding: 3px 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+    .photo-preview {
+      width: 48px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid #94a3b8;
+      cursor: pointer;
+      display: block;
+      margin: 2px auto;
+    }
+
+    /* Section 4: Signatures */
+    .sign-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border-dark);
+      background: #ffffff;
+    }
+    .sign-col {
+      padding: 10px 14px;
+      border-right: 1px solid var(--border-dark);
+    }
+    .sign-col:last-child {
+      border-right: none;
+    }
+    .sign-header {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary-navy);
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+    .sign-field {
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .sign-field .lbl {
+      font-weight: 700;
+      color: #334155;
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .signature-pad-wrapper {
+      margin-top: 8px;
+      border: 1px dashed #94a3b8;
+      background: #fdfdfd;
+      border-radius: 4px;
+      position: relative;
+    }
+    .sig-canvas {
+      width: 100%;
+      height: 85px;
+      display: block;
+      cursor: crosshair;
+    }
+    .sig-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      font-size: 10px;
+    }
+    .btn-sig-clear {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .btn-sig-clear:hover {
+      text-decoration: underline;
+    }
+
+    /* Legends & Remarks Footer */
+    .legends-footer {
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: #475569;
+      border-top: 1px solid var(--border-color);
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .legends-items {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .legends-items span strong {
+      color: #0f172a;
+    }
+
+    .doc-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 6px;
+    }
+
+    /* Modal for Past Records History */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 860px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      border: 1px solid var(--border-dark);
+    }
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1.5px solid var(--border-dark);
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #64748b;
+      line-height: 1;
+    }
+    .modal-close-btn:hover {
+      color: #0f172a;
+    }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .history-table th {
+      background: var(--table-header-bg);
+      color: #ffffff;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 11px;
+    }
+    .history-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    .history-table tr:hover td {
+      background: #f8fafc;
+    }
+    .btn-view-record {
+      padding: 4px 10px;
+      background: var(--accent-blue);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-view-record:hover {
+      background: #0369a1;
+    }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f2744;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 11000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print Styles: Identical to PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11px;
+      }
+      .top-actions, .modal-overlay, .sig-controls, .btn-group, .photo-btn {
+        display: none !important;
+      }
+      .app-container {
+        max-width: 100%;
+        margin: 0;
+      }
+      .document-sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .input-field, .cell-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      .status-toggle-group {
+        display: inline-block;
+      }
+      .toggle-btn {
+        display: none;
+      }
+      .toggle-btn.active {
+        display: inline-block !important;
+        padding: 2px 8px;
+        border: 1px solid #334155;
+        font-size: 10px;
+      }
+      .signature-pad-wrapper {
+        border: none;
+        background: transparent;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Action Toolbar -->
+    <div class="top-actions">
+      <!-- 2 Tabs: Panel Room & Battery Warehouse -->
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="tabPanelRoom" onclick="switchTab('panel-room')">
+          ⚡ Panel Room Check Sheet <span class="badge-count">6</span>
+        </button>
+        <button class="tab-btn" id="tabBatteryWarehouse" onclick="switchTab('battery-warehouse')">
+          🔋 Battery Warehouse Check Sheet <span class="badge-count">7</span>
+        </button>
+      </div>
+
+      <div class="btn-group">
+        <button class="action-btn action-btn-history" onclick="openHistoryModal()">
+          📜 Past Records History
+        </button>
+        <button class="action-btn action-btn-secondary" onclick="markAllOK()">
+          ✓ Mark All OK
+        </button>
+        <button class="action-btn action-btn-secondary" onclick="resetCurrentForm()">
+          ↺ Reset
+        </button>
+        <button class="action-btn action-btn-primary" onclick="window.print()">
+          🖨 Print / Save as PDF
+        </button>
+        <button class="action-btn action-btn-success" onclick="saveRecord()">
+          💾 Save Inspection Record
+        </button>
+      </div>
+    </div>
+
+    <!-- Official PDF-Styled Document Container -->
+    <div class="document-sheet">
+
+      <!-- Header Section -->
+      <div class="doc-header">
+        <div class="company-brand">
+          <h1>Amber Enterprises</h1>
+          <h2>India Limited</h2>
+          <div class="dept" id="deptTitle">Plant Electrical & Maintenance Dept.</div>
+        </div>
+
+        <div class="doc-title-block">
+          <h2 id="mainHeaderTitle">PANEL ROOM ROUTINE CHECK SHEET</h2>
+          <div class="subtitle" id="mainHeaderSubtitle">DAILY FACILITY & ELECTRICAL INFRASTRUCTURE COMPLIANCE</div>
+        </div>
+
+        <div>
+          <table class="doc-meta-table">
+            <tr>
+              <td class="label">Doc No:</td>
+              <td class="val" id="metaDocNo">03-MAINT40-PR-F-01</td>
+            </tr>
+            <tr>
+              <td class="label">Rev No:</td>
+              <td class="val" id="metaRevNo">02 (ISO 27001)</td>
+            </tr>
+            <tr>
+              <td class="label">Date:</td>
+              <td class="val" id="metaDateDisplay">04-Nov-2026</td>
+            </tr>
+            <tr>
+              <td class="label">System:</td>
+              <td class="val">ITCCM Plant Portal</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1. General Inspection Details & Facility Information -->
+      <div class="section-block">
+        <div class="section-title">1. General Inspection Details & Facility Information</div>
+        <table class="info-grid-table">
+          <tr>
+            <td class="lbl">Plant / Facility:</td>
+            <td class="val"><input type="text" id="plantFacility" class="input-field" value="ILJIN SM (Amber Enterprises)"></td>
+            <td class="lbl">Routine Date:</td>
+            <td class="val">
+              <input type="date" id="routineDate" class="input-field" onchange="onDateChange()">
+            </td>
+          </tr>
+          <tr>
+            <td class="lbl">Checklist Title:</td>
+            <td class="val"><input type="text" id="checklistTitle" class="input-field" value="PANEL ROOM MAINTENANCE ROUTINE CHECKLIST"></td>
+            <td class="lbl">Inspection Shift:</td>
+            <td class="val">
+              <select id="inspectionShift" class="input-field">
+                <option value="General / Shift-A">General / Shift-A</option>
+                <option value="Shift-B">Shift-B</option>
+                <option value="Shift-C">Shift-C (Night)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="lbl">Inspected By (Eng.):</td>
+            <td class="val"><input type="text" id="inspectedBy" class="input-field" placeholder="Enter Inspector name / email" value=""></td>
+            <td class="lbl">Compliance Status:</td>
+            <td class="val">
+              <span id="complianceStatusBadge" class="status-badge compliant">COMPLIANT / PASSED</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="lbl">Plant Location:</td>
+            <td class="val"><input type="text" id="plantLocation" class="input-field" value="ILJIN SM"></td>
+            <td class="lbl">Document Ref ID:</td>
+            <td class="val">
+              <input type="text" id="docRefId" class="input-field" value="CHK-PR-31BF54E5" readonly style="background:#f8fafc; font-family:'JetBrains Mono', monospace; font-weight:600;">
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 2. Compliance Summary & Audit Score -->
+      <div class="section-block">
+        <div class="section-title">2. Compliance Summary & Audit Score</div>
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="title">Total Inspection Checks</div>
+            <div class="count" id="scoreTotal">6</div>
+          </div>
+          <div class="summary-box passed">
+            <div class="title">Verified & Passed (OK)</div>
+            <div class="count" id="scorePassed">6 (100%)</div>
+          </div>
+          <div class="summary-box issues">
+            <div class="title">Attention / Issues</div>
+            <div class="count" id="scoreIssues">0</div>
+          </div>
+          <div class="summary-box pending">
+            <div class="title">Pending / Not Running</div>
+            <div class="count" id="scorePending">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Itemized Parameter Inspection & Compliance Register -->
+      <div class="section-block">
+        <div class="section-title">3. Itemized Parameter Inspection & Compliance Register</div>
+
+        <table class="inspection-table">
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th class="col-cat">Category</th>
+              <th class="col-item">Checklist Item & Expected Threshold</th>
+              <th class="col-status">Status</th>
+              <th class="col-severity">Severity</th>
+              <th class="col-obs">Observation / Finding</th>
+              <th class="col-action">Action / Ticket</th>
+              <th class="col-photo">Photo Evidence</th>
+            </tr>
+          </thead>
+          <tbody id="checklistTableBody">
+            <!-- Dynamically populated with exact tasks from Excel -->
+          </tbody>
+        </table>
+
+        <!-- Legends footer -->
+        <div class="legends-footer">
+          <div class="legends-items">
+            <span><strong>Status Legends:</strong></span>
+            <span><strong style="color:var(--status-ok-text);">OK [ √ ]</strong>: Passed</span>
+            <span><strong style="color:var(--status-ng-text);">Not OK [ ╳ ]</strong>: Fault / NG</span>
+            <span><strong style="color:var(--status-nr-text);">Not Running [ ∆ ]</strong>: Standby</span>
+            <span><strong style="color:var(--status-maint-text);">Maint. Req [ □ ]</strong>: Planned Maint</span>
+          </div>
+          <div>
+            <span><strong>Note:</strong> ABC (Air Circuit Breaker), VMR (Voltage Monitoring Relay)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Verification, Review & Digital Sign-off -->
+      <div class="section-block">
+        <div class="section-title">4. Verification, Review & Digital Sign-off</div>
+        <div class="sign-section">
+          <!-- Column 1: Inspector -->
+          <div class="sign-col">
+            <div class="sign-header">INSPECTED & SUBMITTED BY (PLANT ENGINEER)</div>
+            <div class="sign-field">
+              <span class="lbl">Name:</span>
+              <input type="text" id="signEngName" class="input-field" placeholder="Enter your name" value="" oninput="document.getElementById('inspectedBy').value=this.value">
+            </div>
+            <div class="sign-field">
+              <span class="lbl">Designation:</span>
+              <input type="text" id="signEngDesignation" class="input-field" placeholder="Enter your designation (e.g. Plant Engineer)" value="">
+            </div>
+            <div class="sign-field">
+              <span class="lbl">Submission Date:</span>
+              <input type="text" id="signEngDate" class="input-field" value="04-Nov-2026">
+            </div>
+            <div class="sign-field">
+              <span class="lbl">Verification:</span>
+              <span style="font-size:10.5px; color:#15803d; font-weight:700;">● Electronically Logged via Amber ITCCM</span>
+            </div>
+
+            <div class="signature-pad-wrapper">
+              <canvas id="canvasEngineer" class="sig-canvas"></canvas>
+              <div class="sig-controls">
+                <span style="color:#64748b;">Draw Inspector Digital Signature</span>
+                <button type="button" class="btn-sig-clear" onclick="clearSignature('canvasEngineer')">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Approver -->
+          <div class="sign-col">
+            <div class="sign-header">REVIEWED & APPROVED BY (IT / PLANT HOD)</div>
+            <div class="sign-field">
+              <span class="lbl">Name:</span>
+              <input type="text" id="signHodName" class="input-field" placeholder="Enter Approver / HOD name" value="">
+            </div>
+            <div class="sign-field">
+              <span class="lbl">Designation:</span>
+              <input type="text" id="signHodDesignation" class="input-field" placeholder="Enter Approver designation (e.g. Plant HOD)" value="">
+            </div>
+            <div class="sign-field">
+              <span class="lbl">Approval Status:</span>
+              <select id="reviewStatusSelect" class="input-field" onchange="updateReviewStatus()">
+                <option value="Awaiting" selected>Awaiting Formal HOD Digital Review</option>
+                <option value="Approved">Formally Approved & Digitally Signed</option>
+              </select>
+            </div>
+            <div class="sign-field">
+              <span class="lbl">Approval Date:</span>
+              <input type="text" id="signHodDate" class="input-field" value="04-Nov-2026">
+            </div>
+
+            <div class="signature-pad-wrapper">
+              <canvas id="canvasHOD" class="sig-canvas"></canvas>
+              <div class="sig-controls">
+                <span style="color:#64748b;">Draw Approver Digital Signature</span>
+                <button type="button" class="btn-sig-clear" onclick="clearSignature('canvasHOD')">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confidential Footer -->
+      <div class="doc-footer">
+        <div>Amber Enterprises India Ltd. | Plant ITCCM Portal</div>
+        <div style="font-weight:700;">CONFIDENTIAL - INTERNAL USE ONLY</div>
+        <div>Page 1 of 1</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hidden Photo Input -->
+  <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+
+  <!-- Past Records History Modal -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📜 Historical Inspection Records & Compliance Archive</h3>
+        <button class="modal-close-btn" onclick="closeHistoryModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12px; color:#64748b; margin-bottom:12px;">
+          The table below lists past inspections saved on this system. You can view, reload, or print any historical inspection report.
+        </p>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Ref ID</th>
+              <th>Checklist Type</th>
+              <th>Shift</th>
+              <th>Inspector</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toastMessage">Inspection saved!</div>
+
+  <script>
+    // EXACT Checkpoints from Excel Sheets 3 & 4
+    const MODULE_DATA = {
+      'panel-room': {
+        title: 'PANEL ROOM ROUTINE CHECK SHEET',
+        checklistTitle: 'PANEL ROOM MAINTENANCE ROUTINE CHECKLIST',
+        dept: 'Plant Electrical & Maintenance Dept.',
+        docNo: 'AMB/PR/CHK/31BF54E5-1',
+        revNo: '02 (ISO 27001)',
+        category: 'Electrical Safety',
+        items: [
+          {
+            sno: 1,
+            task: 'Check panel switches and lugs temp.it should be 30⁰C to 55⁰C',
+            expected: 'Within approved range: 30°C to 55°C (no hotspotting)',
+            severity: 'Critical'
+          },
+          {
+            sno: 2,
+            task: 'Check ABC switch working properly or not',
+            expected: 'Air Circuit Breaker (ABC) mechanism healthy, contacts normal',
+            severity: 'Critical'
+          },
+          {
+            sno: 3,
+            task: 'Check VMR Voltages on VMR Display',
+            expected: 'Voltage Monitoring Relay 3-phase balanced within normal thresholds',
+            severity: 'Critical'
+          },
+          {
+            sno: 4,
+            task: 'Check Surrounding Temperature of panel side It should be 24⁰C to 40⁰C',
+            expected: 'Panel room ambient temperature strictly between 24°C to 40°C',
+            severity: 'Medium'
+          },
+          {
+            sno: 5,
+            task: 'Visually Check all meters and switches',
+            expected: 'All display indicators, selector switches, and meters operational',
+            severity: 'Medium'
+          },
+          {
+            sno: 6,
+            task: 'Check For Loose Electrical Connections',
+            expected: 'All busbar joints, power lugs, and terminal screws tight',
+            severity: 'Critical'
+          }
+        ]
+      },
+      'battery-warehouse': {
+        title: 'BATTERY WAREHOUSE COMPLIANCE CHECK SHEET',
+        checklistTitle: 'BATTERY WAREHOUSE SAFETY & ROUTINE CHECKLIST',
+        dept: 'Plant Battery Operations & Safety Dept.',
+        docNo: 'AMB/BW/CHK/82AC78F2-2',
+        revNo: '02 (ISO 27001)',
+        category: 'Warehouse Safety',
+        items: [
+          {
+            sno: 1,
+            task: 'Temp & Humidity sensor. Temp should be between 18⁰C to 25⁰C',
+            expected: 'Temperature maintained at 18°C - 25°C, relative humidity controlled',
+            severity: 'Critical'
+          },
+          {
+            sno: 2,
+            task: 'Fire extinguisher should be at right place',
+            expected: 'Designated fire extinguishers unobstructed, inspected and ready',
+            severity: 'Critical'
+          },
+          {
+            sno: 3,
+            task: 'Exhaust & Airflow',
+            expected: 'Ventilation exhaust fans active, positive airflow to prevent gas buildup',
+            severity: 'Critical'
+          },
+          {
+            sno: 4,
+            task: 'OK/NG Battery Quarantine condition',
+            expected: 'Segregated quarantine bins with clear demarcation and safety tags',
+            severity: 'Critical'
+          },
+          {
+            sno: 5,
+            task: 'Fireproof Light condition & It should be 6 Nos',
+            expected: 'All explosion-proof fixtures operational; exactly 6 Nos present and lit',
+            severity: 'Medium'
+          },
+          {
+            sno: 6,
+            task: 'ESD Grounding',
+            expected: 'Static dissipative grounding strips & earth pits verified (<10 ohms)',
+            severity: 'Critical'
+          },
+          {
+            sno: 7,
+            task: 'Battery condition check above 180 days',
+            expected: 'Periodic OCV health verified, replenishment cycle for aging stock >180 days',
+            severity: 'Critical'
+          }
+        ]
+      }
+    };
+
+    // Current State
+    let currentModule = 'panel-room';
+    let itemStates = {};
+    let activeUploadSno = null;
+
+    // Default Seed Past Records (for demoing history feature immediately)
+    const DEFAULT_RECORDS = [
+      {
+        id: 'REC-001',
+        docRefId: 'CHK-31BF54E5',
+        module: 'panel-room',
+        moduleName: 'Panel Room',
+        date: '2026-10-28',
+        displayDate: '28-Oct-2026',
+        shift: 'General / Shift-A',
+        plant: 'ILJIN SM',
+        inspector: 'Manoj Kumar Sharma',
+        scorePassed: '6 (100%)',
+        status: 'COMPLIANT / PASSED',
+        statusClass: 'compliant'
+      },
+      {
+        id: 'REC-002',
+        docRefId: 'CHK-BW-99E412A0',
+        module: 'battery-warehouse',
+        moduleName: 'Battery Warehouse',
+        date: '2026-11-01',
+        displayDate: '01-Nov-2026',
+        shift: 'General / Shift-A',
+        plant: 'ILJIN SM',
+        inspector: 'Manoj Kumar Sharma',
+        scorePassed: '7 (100%)',
+        status: 'COMPLIANT / PASSED',
+        statusClass: 'compliant'
+      },
+      {
+        id: 'REC-003',
+        docRefId: 'CHK-PR-44C118B3',
+        module: 'panel-room',
+        moduleName: 'Panel Room',
+        date: '2026-11-03',
+        displayDate: '03-Nov-2026',
+        shift: 'Shift-B',
+        plant: 'ILJIN SM',
+        inspector: 'Manoj Kumar Sharma',
+        scorePassed: '5 (83%)',
+        status: 'ATTENTION / ISSUES',
+        statusClass: 'attention'
+      }
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set current date
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('routineDate').value = today;
+      onDateChange();
+
+      // Ensure storage has history records
+      if (!localStorage.getItem('AMBER_INSPECTION_RECORDS')) {
+        localStorage.setItem('AMBER_INSPECTION_RECORDS', JSON.stringify(DEFAULT_RECORDS));
+      }
+
+      // Initialize default tab
+      switchTab('panel-room');
+
+      // Initialize signature pads
+      initSignaturePad('canvasEngineer');
+      initSignaturePad('canvasHOD');
+    });
+
+    function onDateChange() {
+      const val = document.getElementById('routineDate').value;
+      if (!val) return;
+      const d = new Date(val);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const formatted = `${String(d.getDate()).padStart(2, '0')}-${months[d.getMonth()]}-${d.getFullYear()}`;
+      
+      document.getElementById('metaDateDisplay').textContent = formatted;
+      document.getElementById('signEngDate').value = formatted;
+      document.getElementById('signHodDate').value = formatted;
+
+      const prefix = currentModule === 'panel-room' ? 'PR' : 'BW';
+      const hash = Math.random().toString(16).substring(2, 8).toUpperCase();
+      document.getElementById('docRefId').value = `CHK-${prefix}-${hash}`;
+    }
+
+    function switchTab(modKey) {
+      currentModule = modKey;
+      const mod = MODULE_DATA[modKey];
+
+      // Update Tab Visual
+      document.getElementById('tabPanelRoom').classList.toggle('active', modKey === 'panel-room');
+      document.getElementById('tabBatteryWarehouse').classList.toggle('active', modKey === 'battery-warehouse');
+
+      // Update Document Header
+      document.getElementById('mainHeaderTitle').textContent = mod.title;
+      document.getElementById('deptTitle').textContent = mod.dept;
+      document.getElementById('metaDocNo').textContent = mod.docNo;
+      document.getElementById('metaRevNo').textContent = mod.revNo;
+      document.getElementById('checklistTitle').value = mod.checklistTitle;
+
+      // Initialize item states
+      if (!itemStates[modKey]) {
+        itemStates[modKey] = {};
+        mod.items.forEach(item => {
+          itemStates[modKey][item.sno] = {
+            status: 'OK',
+            observation: '—',
+            action: '—',
+            photo: null
+          };
+        });
+      }
+
+      renderChecklistTable();
+      updateComplianceSummary();
+      onDateChange();
+    }
+
+    function renderChecklistTable() {
+      const tbody = document.getElementById('checklistTableBody');
+      tbody.innerHTML = '';
+      const mod = MODULE_DATA[currentModule];
+      const states = itemStates[currentModule];
+
+      mod.items.forEach((item) => {
+        const state = states[item.sno] || { status: 'OK', observation: '—', action: '—', photo: null };
+        const tr = document.createElement('tr');
+        const sevClass = item.severity === 'Critical' ? 'badge-critical' : 'badge-medium';
+
+        tr.innerHTML = `
+          <td class="col-num">${item.sno}</td>
+          <td class="col-cat">${mod.category}</td>
+          <td class="col-item">
+            <div class="item-job">${escapeHtml(item.task)}</div>
+            <div class="item-threshold">Expected: ${escapeHtml(item.expected)}</div>
+          </td>
+          <td class="col-status">
+            <div class="status-toggle-group" data-sno="${item.sno}">
+              <button type="button" class="toggle-btn btn-ok ${state.status === 'OK' ? 'active' : ''}" onclick="setItemStatus(${item.sno}, 'OK')">OK [√]</button>
+              <button type="button" class="toggle-btn btn-ng ${state.status === 'NG' ? 'active' : ''}" onclick="setItemStatus(${item.sno}, 'NG')">NG [╳]</button>
+              <button type="button" class="toggle-btn btn-nr ${state.status === 'NR' ? 'active' : ''}" onclick="setItemStatus(${item.sno}, 'NR')">N/R [∆]</button>
+              <button type="button" class="toggle-btn btn-maint ${state.status === 'MAINT' ? 'active' : ''}" onclick="setItemStatus(${item.sno}, 'MAINT')">Maint [□]</button>
+            </div>
+          </td>
+          <td class="col-severity">
+            <span class="badge-severity ${sevClass}">${item.severity}</span>
+          </td>
+          <td class="col-obs">
+            <input type="text" class="cell-input" value="${escapeHtml(state.observation)}" oninput="updateItemField(${item.sno}, 'observation', this.value)">
+          </td>
+          <td class="col-action">
+            <input type="text" class="cell-input" value="${escapeHtml(state.action)}" oninput="updateItemField(${item.sno}, 'action', this.value)">
+          </td>
+          <td class="col-photo">
+            ${state.photo ? 
+              `<img src="${state.photo}" class="photo-preview" onclick="triggerPhotoUpload(${item.sno})" title="Click to replace photo">` : 
+              `<button type="button" class="photo-btn" onclick="triggerPhotoUpload(${item.sno})">+ Attach</button>`
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setItemStatus(sno, newStatus) {
+      if (!itemStates[currentModule]) itemStates[currentModule] = {};
+      if (!itemStates[currentModule][sno]) itemStates[currentModule][sno] = {};
+      itemStates[currentModule][sno].status = newStatus;
+
+      // Update observation placeholder automatically if NG
+      if (newStatus === 'NG' && itemStates[currentModule][sno].observation === '—') {
+        itemStates[currentModule][sno].observation = 'Discrepancy observed';
+        itemStates[currentModule][sno].action = 'Ticket Raised';
+      }
+
+      renderChecklistTable();
+      updateComplianceSummary();
+    }
+
+    function updateItemField(sno, field, val) {
+      if (!itemStates[currentModule][sno]) itemStates[currentModule][sno] = {};
+      itemStates[currentModule][sno][field] = val;
+    }
+
+    function markAllOK() {
+      const mod = MODULE_DATA[currentModule];
+      mod.items.forEach(item => {
+        itemStates[currentModule][item.sno].status = 'OK';
+        itemStates[currentModule][item.sno].observation = '—';
+        itemStates[currentModule][item.sno].action = '—';
+      });
+      renderChecklistTable();
+      updateComplianceSummary();
+      showToast('All items verified & marked OK');
+    }
+
+    function resetCurrentForm() {
+      if (confirm('Reset this checklist form to initial values?')) {
+        const mod = MODULE_DATA[currentModule];
+        itemStates[currentModule] = {};
+        mod.items.forEach(item => {
+          itemStates[currentModule][item.sno] = {
+            status: 'OK',
+            observation: '—',
+            action: '—',
+            photo: null
+          };
+        });
+        clearSignature('canvasEngineer');
+        clearSignature('canvasHOD');
+        renderChecklistTable();
+        updateComplianceSummary();
+        showToast('Checklist reset.');
+      }
+    }
+
+    function updateComplianceSummary() {
+      const mod = MODULE_DATA[currentModule];
+      const states = itemStates[currentModule] || {};
+      const total = mod.items.length;
+      let okCount = 0;
+      let ngCount = 0;
+      let otherCount = 0;
+
+      mod.items.forEach(item => {
+        const status = (states[item.sno] && states[item.sno].status) || 'OK';
+        if (status === 'OK') okCount++;
+        else if (status === 'NG') ngCount++;
+        else otherCount++;
+      });
+
+      const pct = Math.round((okCount / total) * 100);
+
+      document.getElementById('scoreTotal').textContent = total;
+      document.getElementById('scorePassed').textContent = `${okCount} (${pct}%)`;
+      document.getElementById('scoreIssues').textContent = ngCount;
+      document.getElementById('scorePending').textContent = otherCount;
+
+      const badge = document.getElementById('complianceStatusBadge');
+      if (ngCount > 0) {
+        badge.className = 'status-badge noncompliant';
+        badge.textContent = `NON-COMPLIANT (${ngCount} ISSUES)`;
+      } else if (otherCount > 0) {
+        badge.className = 'status-badge attention';
+        badge.textContent = `ATTENTION / PENDING (${otherCount})`;
+      } else {
+        badge.className = 'status-badge compliant';
+        badge.textContent = 'COMPLIANT / PASSED';
+      }
+    }
+
+    function updateReviewStatus() {
+      const val = document.getElementById('reviewStatusSelect').value;
+      if (val === 'Approved') {
+        showToast('Inspection approved & signed off by HOD');
+      }
+    }
+
+    // Photo Handling
+    function triggerPhotoUpload(sno) {
+      activeUploadSno = sno;
+      document.getElementById('photoFileInput').click();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file || !activeUploadSno) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        itemStates[currentModule][activeUploadSno].photo = e.target.result;
+        renderChecklistTable();
+        showToast('Photo evidence attached');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    // Canvas Signatures
+    const signaturePads = {};
+
+    function initSignaturePad(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = (rect.width || 480) * 2;
+      canvas.height = (rect.height || 85) * 2;
+      ctx.scale(2, 2);
+      ctx.strokeStyle = '#0f2744';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      let drawing = false;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - r.left,
+          y: clientY - r.top
+        };
+      }
+
+      function startDraw(e) {
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        e.preventDefault();
+      }
+
+      function moveDraw(e) {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        e.preventDefault();
+      }
+
+      function endDraw() {
+        drawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+
+      signaturePads[canvasId] = { canvas, ctx };
+    }
+
+    function clearSignature(canvasId) {
+      const pad = signaturePads[canvasId];
+      if (!pad) return;
+      pad.ctx.clearRect(0, 0, pad.canvas.width, pad.canvas.height);
+    }
+
+    // Save Record to Local History
+    function saveRecord() {
+      const dateVal = document.getElementById('routineDate').value;
+      const refId = document.getElementById('docRefId').value;
+      const modName = currentModule === 'panel-room' ? 'Panel Room' : 'Battery Warehouse';
+      const statusBadge = document.getElementById('complianceStatusBadge');
+      
+      const newRecord = {
+        id: 'REC-' + Date.now().toString().slice(-5),
+        docRefId: refId,
+        module: currentModule,
+        moduleName: modName,
+        date: dateVal,
+        displayDate: document.getElementById('metaDateDisplay').textContent,
+        shift: document.getElementById('inspectionShift').value,
+        plant: document.getElementById('plantFacility').value,
+        inspector: document.getElementById('inspectedBy').value,
+        scorePassed: document.getElementById('scorePassed').textContent,
+        status: statusBadge.textContent,
+        statusClass: statusBadge.classList.contains('compliant') ? 'compliant' : (statusBadge.classList.contains('noncompliant') ? 'noncompliant' : 'attention'),
+        itemStates: JSON.parse(JSON.stringify(itemStates[currentModule]))
+      };
+
+      const existing = JSON.parse(localStorage.getItem('AMBER_INSPECTION_RECORDS') || '[]');
+      existing.unshift(newRecord);
+      localStorage.setItem('AMBER_INSPECTION_RECORDS', JSON.stringify(existing));
+
+      showToast(`Inspection ${refId} saved to Past Records!`);
+    }
+
+    // History Modal Functions
+    function openHistoryModal() {
+      const records = JSON.parse(localStorage.getItem('AMBER_INSPECTION_RECORDS') || '[]');
+      const tbody = document.getElementById('historyTableBody');
+      tbody.innerHTML = '';
+
+      if (records.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:16px; color:#64748b;">No past records found.</td></tr>';
+      } else {
+        records.forEach((rec, idx) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${rec.displayDate || rec.date}</strong></td>
+            <td><code style="font-family:'JetBrains Mono'; font-weight:600; color:#0f2744;">${rec.docRefId}</code></td>
+            <td>${rec.moduleName}</td>
+            <td>${rec.shift}</td>
+            <td>${rec.inspector}</td>
+            <td><strong>${rec.scorePassed}</strong></td>
+            <td><span class="status-badge ${rec.statusClass}">${rec.status}</span></td>
+            <td>
+              <button class="btn-view-record" onclick="loadPastRecord('${rec.id}')">View / Load</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('historyModal').classList.add('open');
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('historyModal').classList.remove('open');
+    }
+
+    function loadPastRecord(recordId) {
+      const records = JSON.parse(localStorage.getItem('AMBER_INSPECTION_RECORDS') || '[]');
+      const target = records.find(r => r.id === recordId);
+      if (!target) return;
+
+      switchTab(target.module);
+      document.getElementById('routineDate').value = target.date;
+      document.getElementById('metaDateDisplay').textContent = target.displayDate;
+      document.getElementById('docRefId').value = target.docRefId;
+      document.getElementById('inspectionShift').value = target.shift;
+      document.getElementById('plantFacility').value = target.plant;
+      document.getElementById('inspectedBy').value = target.inspector;
+
+      if (target.itemStates) {
+        itemStates[target.module] = target.itemStates;
+        renderChecklistTable();
+        updateComplianceSummary();
+      }
+
+      closeHistoryModal();
+      showToast(`Loaded record ${target.docRefId} (${target.displayDate})`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMessage');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
