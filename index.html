@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Amber Enterprises — Daily Infrastructure Compliance Report</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --primary-navy: #0f2744;
@@ -18,7 +21,7 @@
       --table-header-color: #ffffff;
       --bg-page: #f1f5f9;
       --card-bg: #ffffff;
-      
+
       --status-ok-bg: #dcfce7;
       --status-ok-text: #15803d;
       --status-ok-border: #86efac;
@@ -68,7 +71,7 @@
       background: #ffffff;
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
     .nav-tabs {
@@ -110,6 +113,7 @@
       background: #e2e8f0;
       color: #0f2744;
     }
+
     .tab-btn.active .badge-count {
       background: #ffffff;
       color: var(--primary-navy);
@@ -139,6 +143,7 @@
       background: var(--accent-blue);
       color: white;
     }
+
     .action-btn-primary:hover {
       background: #0369a1;
     }
@@ -148,6 +153,7 @@
       border-color: #cbd5e1;
       color: #334155;
     }
+
     .action-btn-secondary:hover {
       background: #f1f5f9;
     }
@@ -156,6 +162,7 @@
       background: #15803d;
       color: white;
     }
+
     .action-btn-success:hover {
       background: #166534;
     }
@@ -166,6 +173,7 @@
       color: #6b21a8;
       font-weight: 700;
     }
+
     .action-btn-history:hover {
       background: #e9d5ff;
     }
@@ -174,6 +182,7 @@
       background: #0f766e;
       color: #ffffff;
     }
+
     .action-btn-email:hover {
       background: #0d5e57;
     }
@@ -192,7 +201,7 @@
     .document-sheet {
       background: #ffffff;
       border: 1.5px solid var(--border-dark);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
       padding: 24px;
       border-radius: 2px;
     }
@@ -214,12 +223,14 @@
       color: #0f172a;
       text-transform: uppercase;
     }
+
     .company-brand h2 {
       font-size: 13px;
       font-weight: 700;
       color: #334155;
       margin-top: 1px;
     }
+
     .company-brand .dept {
       font-size: 11px;
       font-weight: 500;
@@ -233,6 +244,7 @@
       flex-direction: column;
       justify-content: center;
     }
+
     .doc-title-block h2 {
       font-size: 14px;
       font-weight: 800;
@@ -241,6 +253,7 @@
       text-transform: uppercase;
       line-height: 1.3;
     }
+
     .doc-title-block .subtitle {
       font-size: 11px;
       color: #475569;
@@ -253,10 +266,12 @@
       border-collapse: collapse;
       font-size: 11px;
     }
+
     .doc-meta-table td {
       border: 1px solid #94a3b8;
       padding: 3px 6px;
     }
+
     .doc-meta-table td.label {
       font-weight: 700;
       background: #f1f5f9;
@@ -264,6 +279,7 @@
       width: 108px;
       white-space: nowrap;
     }
+
     .doc-meta-table td.val {
       font-family: 'JetBrains Mono', monospace;
       color: #0f172a;
@@ -293,17 +309,20 @@
       font-size: 11.5px;
       border: 1px solid var(--border-color);
     }
+
     .info-grid-table td {
       border: 1px solid var(--border-color);
       padding: 5px 8px;
       vertical-align: middle;
     }
+
     .info-grid-table td.lbl {
       background: #f8fafc;
       font-weight: 700;
       color: #334155;
       width: 18%;
     }
+
     .info-grid-table td.val {
       width: 32%;
     }
@@ -318,6 +337,7 @@
       color: #0f172a;
       background: #fff;
     }
+
     .input-field:focus {
       outline: none;
       border-color: var(--accent-blue);
@@ -333,16 +353,19 @@
       letter-spacing: 0.3px;
       text-transform: uppercase;
     }
+
     .status-badge.compliant {
       background: var(--status-ok-bg);
       color: var(--status-ok-text);
       border: 1px solid var(--status-ok-border);
     }
+
     .status-badge.attention {
       background: var(--status-maint-bg);
       color: var(--status-maint-text);
       border: 1px solid var(--status-maint-border);
     }
+
     .status-badge.noncompliant {
       background: var(--status-ng-bg);
       color: var(--status-ng-text);
@@ -357,13 +380,16 @@
       background: #ffffff;
       text-align: center;
     }
+
     .summary-box {
       padding: 8px 10px;
       border-right: 1px solid var(--border-dark);
     }
+
     .summary-box:last-child {
       border-right: none;
     }
+
     .summary-box .title {
       font-size: 10px;
       font-weight: 700;
@@ -371,17 +397,21 @@
       text-transform: uppercase;
       margin-bottom: 2px;
     }
+
     .summary-box .count {
       font-size: 18px;
       font-weight: 800;
       color: #0f172a;
     }
+
     .summary-box.passed .count {
       color: #16a34a;
     }
+
     .summary-box.issues .count {
       color: #dc2626;
     }
+
     .summary-box.pending .count {
       color: #64748b;
     }
@@ -393,6 +423,7 @@
       font-size: 11.5px;
       border: 1px solid var(--border-dark);
     }
+
     .inspection-table th {
       background: var(--table-header-bg);
       color: var(--table-header-color);
@@ -403,12 +434,14 @@
       border: 1px solid #334155;
       text-align: left;
     }
+
     .inspection-table td {
       border: 1px solid var(--border-color);
       padding: 6px 8px;
       vertical-align: top;
       background: #ffffff;
     }
+
     .inspection-table tr:nth-child(even) td {
       background: #fafafa;
     }
@@ -419,40 +452,49 @@
       font-weight: 700;
       color: #475569;
     }
+
     .col-cat {
       width: 95px;
       font-weight: 600;
       color: #334155;
       font-size: 11px;
     }
+
     .col-item {
       min-width: 260px;
     }
+
     .item-job {
       font-weight: 700;
       color: #0f172a;
       line-height: 1.35;
       font-size: 12px;
     }
+
     .item-threshold {
       font-size: 10.5px;
       color: #475569;
       margin-top: 3px;
       font-style: italic;
     }
+
     .col-status {
       width: 215px;
     }
+
     .col-severity {
       width: 75px;
       text-align: center;
     }
+
     .col-obs {
       min-width: 130px;
     }
+
     .col-action {
       min-width: 90px;
     }
+
     .col-photo {
       width: 75px;
       text-align: center;
@@ -464,6 +506,7 @@
       gap: 3px;
       flex-wrap: nowrap;
     }
+
     .toggle-btn {
       flex: 1;
       padding: 4px 4px;
@@ -478,6 +521,7 @@
       transition: all 0.1s ease;
       white-space: nowrap;
     }
+
     .toggle-btn:hover {
       border-color: #94a3b8;
     }
@@ -488,18 +532,21 @@
       border-color: var(--status-ok-border);
       box-shadow: 0 0 0 1px var(--status-ok-text);
     }
+
     .toggle-btn.btn-ng.active {
       background: var(--status-ng-bg);
       color: var(--status-ng-text);
       border-color: var(--status-ng-border);
       box-shadow: 0 0 0 1px var(--status-ng-text);
     }
+
     .toggle-btn.btn-nr.active {
       background: var(--status-nr-bg);
       color: var(--status-nr-text);
       border-color: var(--status-nr-border);
       box-shadow: 0 0 0 1px var(--status-nr-text);
     }
+
     .toggle-btn.btn-maint.active {
       background: var(--status-maint-bg);
       color: var(--status-maint-text);
@@ -515,16 +562,19 @@
       font-weight: 700;
       text-transform: uppercase;
     }
+
     .badge-critical {
       background: #fee2e2;
       color: #991b1b;
       border: 1px solid #f87171;
     }
+
     .badge-medium {
       background: #fef3c7;
       color: #92400e;
       border: 1px solid #fde68a;
     }
+
     .badge-low {
       background: #f1f5f9;
       color: #475569;
@@ -539,6 +589,7 @@
       font-size: 11px;
       font-family: inherit;
     }
+
     .cell-input:focus {
       outline: none;
       border-color: var(--accent-blue);
@@ -557,6 +608,7 @@
       width: 100%;
       text-align: center;
     }
+
     .photo-preview {
       width: 48px;
       height: 36px;
@@ -580,11 +632,13 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+
     .legends-items {
       display: flex;
       gap: 14px;
       align-items: center;
     }
+
     .legends-items span strong {
       color: #0f172a;
     }
@@ -613,9 +667,11 @@
       align-items: center;
       z-index: 10000;
     }
+
     .modal-overlay.open {
       display: flex;
     }
+
     .modal-card {
       background: #ffffff;
       border-radius: 8px;
@@ -624,13 +680,15 @@
       max-height: 88vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
       border: 1px solid var(--border-dark);
       overflow: hidden;
     }
+
     .modal-card.modal-compact {
       max-width: 640px;
     }
+
     .modal-header {
       padding: 14px 20px;
       border-bottom: 1.5px solid var(--border-dark);
@@ -639,6 +697,7 @@
       justify-content: space-between;
       align-items: center;
     }
+
     .modal-header h3 {
       font-size: 14px;
       font-weight: 800;
@@ -646,6 +705,7 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
+
     .modal-close-btn {
       background: none;
       border: none;
@@ -654,13 +714,16 @@
       color: #64748b;
       line-height: 1;
     }
+
     .modal-close-btn:hover {
       color: #0f172a;
     }
+
     .modal-body {
       padding: 16px 20px;
       overflow-y: auto;
     }
+
     .modal-footer {
       padding: 12px 20px;
       border-top: 1px solid #e2e8f0;
@@ -681,11 +744,13 @@
       gap: 10px;
       margin-bottom: 12px;
     }
+
     .history-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
     }
+
     .history-table th {
       background: var(--table-header-bg);
       color: #ffffff;
@@ -693,14 +758,17 @@
       text-align: left;
       font-size: 11px;
     }
+
     .history-table td {
       padding: 8px 10px;
       border-bottom: 1px solid #e2e8f0;
       vertical-align: top;
     }
+
     .history-table tr:hover td {
       background: #f8fafc;
     }
+
     .badge-log {
       display: inline-block;
       padding: 2px 7px;
@@ -712,11 +780,13 @@
       border: 1px solid #bae6fd;
       white-space: nowrap;
     }
+
     .badge-log.warn {
       background: #fef3c7;
       color: #92400e;
       border-color: #fde68a;
     }
+
     .badge-log.success {
       background: #dcfce7;
       color: #15803d;
@@ -734,6 +804,7 @@
       font-weight: 600;
       margin-bottom: 12px;
     }
+
     .email-info-note {
       padding: 8px 12px;
       border-radius: 6px;
@@ -744,15 +815,18 @@
       margin-bottom: 12px;
       line-height: 1.45;
     }
+
     .email-form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 10px;
     }
+
     .email-form-group {
       margin-bottom: 10px;
     }
+
     .email-form-group label {
       display: block;
       font-size: 11px;
@@ -761,6 +835,7 @@
       margin-bottom: 4px;
       text-transform: uppercase;
     }
+
     .email-textarea {
       width: 100%;
       padding: 8px 10px;
@@ -772,11 +847,13 @@
       color: #0f172a;
       resize: vertical;
     }
+
     .email-textarea:focus {
       outline: none;
       border-color: var(--accent-blue);
       box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
     }
+
     .email-checkbox-row {
       display: flex;
       align-items: center;
@@ -796,13 +873,14 @@
       border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
       transition: all 0.2s ease;
       z-index: 11000;
     }
+
     .toast.show {
       opacity: 1;
       transform: translateY(0);
@@ -815,35 +893,47 @@
         padding: 0;
         font-size: 11px;
       }
-      .top-actions, .modal-overlay, .btn-group, .photo-btn {
+
+      .top-actions,
+      .modal-overlay,
+      .btn-group,
+      .photo-btn {
         display: none !important;
       }
+
       .app-container {
         max-width: 100%;
         margin: 0;
       }
+
       .document-sheet {
         border: none;
         box-shadow: none;
         padding: 0;
       }
-      .input-field, .cell-input {
+
+      .input-field,
+      .cell-input {
         border: none !important;
         background: transparent !important;
         padding: 0 !important;
       }
+
       .status-toggle-group {
         display: inline-block;
       }
+
       .toggle-btn {
         display: none;
       }
+
       .toggle-btn.active {
         display: inline-block !important;
         padding: 2px 8px;
         border: 1px solid #334155;
         font-size: 10px;
       }
+
       @page {
         size: A4 portrait;
         margin: 12mm 10mm;
@@ -851,10 +941,11 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="app-container">
-    
+
     <!-- Top Action Toolbar -->
     <div class="top-actions">
       <!-- 2 Tabs: Panel Room & Battery Warehouse -->
@@ -930,7 +1021,8 @@
         <table class="info-grid-table">
           <tr>
             <td class="lbl">Plant / Facility:</td>
-            <td class="val"><input type="text" id="plantFacility" class="input-field" value="ILJIN SE (Amber Enterprises)"></td>
+            <td class="val"><input type="text" id="plantFacility" class="input-field"
+                value="ILJIN SE (Amber Enterprises)"></td>
             <td class="lbl">Routine Date:</td>
             <td class="val">
               <input type="date" id="routineDate" class="input-field" onchange="onDateChange()">
@@ -938,7 +1030,7 @@
           </tr>
           <tr>
             <td class="lbl">Checklist Title:</td>
-            <td class="val"><input type="text" id="checklistTitle" class="input-field" value="PANEL ROOM MAINTENANCE ROUTINE CHECKLIST"></td>
+            <td class="val"><input type="text" id="checklistTitle" class="input-field" value="PANEL ROOM CHECK SHEET"></td>
             <td class="lbl">Inspection Shift:</td>
             <td class="val">
               <select id="inspectionShift" class="input-field">
@@ -950,7 +1042,8 @@
           </tr>
           <tr>
             <td class="lbl">Inspected By (Eng.):</td>
-            <td class="val"><input type="text" id="inspectedBy" class="input-field" placeholder="Enter Inspector name / email" value=""></td>
+            <td class="val"><input type="text" id="inspectedBy" class="input-field"
+                placeholder="Enter Inspector name / email" value=""></td>
             <td class="lbl">Compliance Status:</td>
             <td class="val">
               <span id="complianceStatusBadge" class="status-badge compliant">COMPLIANT / PASSED</span>
@@ -961,7 +1054,8 @@
             <td class="val"><input type="text" id="plantLocation" class="input-field" value="ILJIN SE"></td>
             <td class="lbl">Document Ref ID:</td>
             <td class="val">
-              <input type="text" id="docRefId" class="input-field" value="CHK-PR-31BF54E5" readonly style="background:#f8fafc; font-family:'JetBrains Mono', monospace; font-weight:600;">
+              <input type="text" id="docRefId" class="input-field" value="CHK-PR-31BF54E5" readonly
+                style="background:#f8fafc; font-family:'JetBrains Mono', monospace; font-weight:600;">
             </td>
           </tr>
         </table>
@@ -1055,11 +1149,13 @@
           <div style="display:flex; gap:8px; align-items:center;">
             <select id="historyFilterModule" class="input-field" style="width:auto;" onchange="renderHistoryTable()">
               <option value="all">All Documents</option>
-              <option value="panel-room">Panel Room (03-MAINT40-ALL-F-33)</option>
-              <option value="battery-warehouse">Battery Warehouse (03-MAINT40-ALL-F-32)</option>
+              <option value="panel-room">Panel Room Check Sheet (03-MAINT40-ALL-F-33)</option>
+              <option value="battery-warehouse">Battery Warehouse Check Sheet (03-MAINT40-ALL-F-32)</option>
             </select>
-            <button type="button" class="action-btn action-btn-secondary" onclick="exportChangeHistoryCsv()">⬇ Export CSV</button>
-            <button type="button" class="action-btn action-btn-secondary" style="color:#b91c1c; border-color:#fca5a5;" onclick="clearChangeHistory()">🗑 Clear Log</button>
+            <button type="button" class="action-btn action-btn-secondary" onclick="exportChangeHistoryCsv()">⬇ Export
+              CSV</button>
+            <button type="button" class="action-btn action-btn-secondary" style="color:#b91c1c; border-color:#fca5a5;"
+              onclick="clearChangeHistory()">🗑 Clear Log</button>
           </div>
         </div>
         <table class="history-table">
@@ -1093,7 +1189,9 @@
           ✓ Print / Save as PDF completed. You can now email the document to your senior colleague.
         </div>
         <div class="email-info-note">
-          <strong>Attachment Tip:</strong> Browsers cannot auto-attach local files to email links. Save the report as a <strong>PDF</strong> during print (or click <strong>Download Report (.html)</strong> below), then attach that file in your email client when it opens.
+          <strong>Attachment Tip:</strong> Browsers cannot auto-attach local files to email links. Save the report as a
+          <strong>PDF</strong> during print (or click <strong>Download Report (.html)</strong> below), then attach that
+          file in your email client when it opens.
         </div>
 
         <div class="email-form-grid">
@@ -1124,8 +1222,10 @@
       </div>
       <div class="modal-footer">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="action-btn action-btn-secondary" onclick="downloadPrintableSnapshot()">📄 Download Report (.html)</button>
-          <button type="button" class="action-btn action-btn-secondary" onclick="copyEmailSummary()">📋 Copy Summary</button>
+          <button type="button" class="action-btn action-btn-secondary" onclick="downloadPrintableSnapshot()">📄
+            Download Report (.html)</button>
+          <button type="button" class="action-btn action-btn-secondary" onclick="copyEmailSummary()">📋 Copy
+            Summary</button>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="action-btn action-btn-secondary" onclick="closeEmailModal()">Close</button>
@@ -1143,8 +1243,8 @@
     // Official Checkpoints & Document Metadata
     const MODULE_DATA = {
       'panel-room': {
-        title: 'PANEL ROOM ROUTINE CHECK SHEET',
-        checklistTitle: 'PANEL ROOM MAINTENANCE CHECKLIST',
+        title: 'PANEL ROOM CHECK SHEET',
+        checklistTitle: 'PANEL ROOM CHECK SHEET',
         dept: 'Plant Electrical & Maintenance Dept.',
         docNo: '03-MAINT40-ALL-F-33',
         revNo: '00/28-11-2026',
@@ -1196,8 +1296,8 @@
         ]
       },
       'battery-warehouse': {
-        title: 'BATTERY WAREHOUSE COMPLIANCE CHECK SHEET',
-        checklistTitle: 'BATTERY WAREHOUSE SAFETY & ROUTINE CHECKLIST',
+        title: 'BATTERY WAREHOUSE CHECK SHEET',
+        checklistTitle: 'BATTERY WAREHOUSE CHECK SHEET',
         dept: 'Plant Battery Operations & Safety Dept.',
         docNo: '03-MAINT40-ALL-F-32',
         revNo: '00/28-11-2026',
@@ -1427,9 +1527,9 @@
           </td>
           <td class="col-photo">
             ${state.photo ?
-              `<img src="${state.photo}" class="photo-preview" onclick="triggerPhotoUpload(${item.sno})" title="Click to replace photo">` :
-              `<button type="button" class="photo-btn" onclick="triggerPhotoUpload(${item.sno})">+ Attach</button>`
-            }
+            `<img src="${state.photo}" class="photo-preview" onclick="triggerPhotoUpload(${item.sno})" title="Click to replace photo">` :
+            `<button type="button" class="photo-btn" onclick="triggerPhotoUpload(${item.sno})">+ Attach</button>`
+          }
           </td>
         `;
         tbody.appendChild(tr);
@@ -1570,7 +1670,7 @@
       const sno = activeUploadSno;
       const hadPhoto = Boolean(itemStates[currentModule][sno].photo);
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = function (e) {
         itemStates[currentModule][sno].photo = e.target.result;
         renderChecklistTable();
         logChange(
@@ -1623,7 +1723,7 @@
         id: 'CHG-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         timestamp: formatLogTimestamp(new Date()),
         module: modKey,
-        moduleName: modKey === 'panel-room' ? 'Panel Room' : 'Battery Warehouse',
+        moduleName: modKey === 'panel-room' ? 'Panel Room Check Sheet' : 'Battery Warehouse Check Sheet',
         docNo: mod.docNo,
         section,
         action,
@@ -1753,7 +1853,7 @@
 
     function buildReportEmailContent() {
       const mod = MODULE_DATA[currentModule];
-      const modName = currentModule === 'panel-room' ? 'Panel Room Routine Check Sheet' : 'Battery Warehouse Check Sheet';
+      const modName = currentModule === 'panel-room' ? 'Panel Room Check Sheet' : 'Battery Warehouse Check Sheet';
       const plant = document.getElementById('plantFacility').value || 'N/A';
       const location = document.getElementById('plantLocation').value || 'N/A';
       const dateStr = document.getElementById('metaDateDisplay').textContent;
