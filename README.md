@@ -7,14 +7,15 @@ An interactive, responsive compliance web application designed strictly for **Pa
 ## 🎯 Features
 
 1. **Focused on Exactly Two Checklists**:
-   * ⚡ **Panel Room Check Sheet** (6 exact tasks from Excel Sheet 3):
+   * ⚡ **Panel Room Check Sheet** (7 tasks):
      1. `Check panel switches and lugs temp.it should be 30⁰C to 55⁰C`
      2. `Check ABC switch working properly or not`
      3. `Check VMR Voltages on VMR Display`
      4. `Check Surrounding Temperature of panel side It should be 24⁰C to 40⁰C`
      5. `Visually Check all meters and switches`
      6. `Check For Loose Electrical Connections`
-   * 🔋 **Battery Warehouse Check Sheet** (7 exact tasks from Excel Sheet 4):
+     7. `Others`
+   * 🔋 **Battery Warehouse Check Sheet** (8 tasks):
      1. `Temp & Humidity sensor. Temp should be between 18⁰C to 25⁰C`
      2. `Fire extinguisher should be at right place`
      3. `Exhaust & Airflow`
@@ -22,22 +23,21 @@ An interactive, responsive compliance web application designed strictly for **Pa
      5. `Fireproof Light condition & It should be 6 Nos`
      6. `ESD Grounding`
      7. `Battery condition check above 180 days`
+     8. `Others`
 
 2. **Official PDF-Matching Layout**:
-   * Header with **Amber Enterprises India Limited**, Document No., Revision No., and dynamic date.
+   * Header with **Amber Enterprises India Limited**, official Document No. (`03-MAINT40-ALL-F-33` for Panel Room, `03-MAINT40-ALL-F-32` for Battery Warehouse), Version / Date (`00/28-11-2026`), and dynamic date.
    * Section 1: General Inspection Details & Facility Information.
    * Section 2: Real-time Compliance Summary & Audit Score (Total Checks, Verified & Passed %, Issues/NG count, Pending count).
    * Section 3: Itemized Parameter Inspection with interactive **`OK [√]`**, **`NG [╳]`**, **`N/R [∆]`**, and **`Maint [□]`** buttons.
-   * Section 4: Dual Verification with interactive HTML5 digital signature canvas pads for Inspector and HOD.
 
-3. **📜 Past Records & History Modal**:
-   * Click **"📜 Past Records History"** in the top bar to inspect previously completed checklists.
-   * Pre-populated with historical records (including the 28-Oct-2026 inspection from the PDF).
-   * Click **"View / Load"** to reload any past inspection directly into the official form.
-   * Click **"💾 Save Inspection Record"** to save your current submission to the historical record archive.
+3. **🕒 Change History & Modification Log**:
+   * Click **"🕒 Change History"** in the top bar to see a timestamped audit trail of every modification made (item status changes, observations, actions, facility details, prints, and email exports).
+   * Filter by document or export the modification log to CSV.
 
-4. **Print & PDF Generation**:
+4. **Print, PDF & Email to Senior Colleague**:
    * Integrated **"🖨 Print / Save as PDF"** button (or `Ctrl+P`) with dedicated `@media print` styling that hides controls and yields an exact replica of the Amber compliance PDF.
+   * After printing completes (or anytime via **"✉ Email Report"**), an Email dialog opens so you can enter your senior colleague's email, download an attachable filled report snapshot (`.html`), and open your email app (`mailto:`) or Gmail with the pre-filled compliance summary.
 
 ---
 

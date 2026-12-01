@@ -170,6 +170,24 @@
       background: #e9d5ff;
     }
 
+    .action-btn-email {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .action-btn-email:hover {
+      background: #0d5e57;
+    }
+
+    .history-count-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      border-radius: 10px;
+      background: #6b21a8;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
     /* Document Sheet (PDF-identical styling) */
     .document-sheet {
       background: #ffffff;
@@ -182,7 +200,7 @@
     /* Document Header */
     .doc-header {
       display: grid;
-      grid-template-columns: 280px 1fr 240px;
+      grid-template-columns: 260px 1fr 275px;
       border-bottom: 2px solid var(--border-dark);
       padding-bottom: 12px;
       margin-bottom: 14px;
@@ -243,7 +261,8 @@
       font-weight: 700;
       background: #f1f5f9;
       color: #334155;
-      width: 70px;
+      width: 108px;
+      white-space: nowrap;
     }
     .doc-meta-table td.val {
       font-family: 'JetBrains Mono', monospace;
@@ -549,77 +568,6 @@
       margin: 2px auto;
     }
 
-    /* Section 4: Signatures */
-    .sign-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: 1px solid var(--border-dark);
-      background: #ffffff;
-    }
-    .sign-col {
-      padding: 10px 14px;
-      border-right: 1px solid var(--border-dark);
-    }
-    .sign-col:last-child {
-      border-right: none;
-    }
-    .sign-header {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--primary-navy);
-      border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 4px;
-      margin-bottom: 8px;
-    }
-    .sign-field {
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-    }
-    .sign-field .lbl {
-      font-weight: 700;
-      color: #334155;
-      width: 110px;
-      flex-shrink: 0;
-    }
-
-    .signature-pad-wrapper {
-      margin-top: 8px;
-      border: 1px dashed #94a3b8;
-      background: #fdfdfd;
-      border-radius: 4px;
-      position: relative;
-    }
-    .sig-canvas {
-      width: 100%;
-      height: 85px;
-      display: block;
-      cursor: crosshair;
-    }
-    .sig-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 6px;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      font-size: 10px;
-    }
-    .btn-sig-clear {
-      background: none;
-      border: none;
-      color: #dc2626;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-    .btn-sig-clear:hover {
-      text-decoration: underline;
-    }
-
     /* Legends & Remarks Footer */
     .legends-footer {
       margin-top: 10px;
@@ -651,7 +599,7 @@
       padding-top: 6px;
     }
 
-    /* Modal for Past Records History */
+    /* Modals (Change History & Email Report) */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -671,13 +619,17 @@
     .modal-card {
       background: #ffffff;
       border-radius: 8px;
-      width: 90%;
-      max-width: 860px;
-      max-height: 85vh;
+      width: 92%;
+      max-width: 900px;
+      max-height: 88vh;
       display: flex;
       flex-direction: column;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
       border: 1px solid var(--border-dark);
+      overflow: hidden;
+    }
+    .modal-card.modal-compact {
+      max-width: 640px;
     }
     .modal-header {
       padding: 14px 20px;
@@ -709,6 +661,26 @@
       padding: 16px 20px;
       overflow-y: auto;
     }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Change History Styles */
+    .history-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
     .history-table {
       width: 100%;
       border-collapse: collapse;
@@ -724,23 +696,93 @@
     .history-table td {
       padding: 8px 10px;
       border-bottom: 1px solid #e2e8f0;
-      vertical-align: middle;
+      vertical-align: top;
     }
     .history-table tr:hover td {
       background: #f8fafc;
     }
-    .btn-view-record {
-      padding: 4px 10px;
-      background: var(--accent-blue);
-      color: white;
-      border: none;
+    .badge-log {
+      display: inline-block;
+      padding: 2px 7px;
       border-radius: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 10px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      white-space: nowrap;
     }
-    .btn-view-record:hover {
-      background: #0369a1;
+    .badge-log.warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .badge-log.success {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    /* Email Modal Styles */
+    .email-banner {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .email-info-note {
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 11.5px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .email-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .email-form-group {
+      margin-bottom: 10px;
+    }
+    .email-form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .email-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #0f172a;
+      resize: vertical;
+    }
+    .email-textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+    .email-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #475569;
     }
 
     /* Notification Toast */
@@ -773,7 +815,7 @@
         padding: 0;
         font-size: 11px;
       }
-      .top-actions, .modal-overlay, .sig-controls, .btn-group, .photo-btn {
+      .top-actions, .modal-overlay, .btn-group, .photo-btn {
         display: none !important;
       }
       .app-container {
@@ -802,10 +844,6 @@
         border: 1px solid #334155;
         font-size: 10px;
       }
-      .signature-pad-wrapper {
-        border: none;
-        background: transparent;
-      }
       @page {
         size: A4 portrait;
         margin: 12mm 10mm;
@@ -822,16 +860,16 @@
       <!-- 2 Tabs: Panel Room & Battery Warehouse -->
       <div class="nav-tabs">
         <button class="tab-btn active" id="tabPanelRoom" onclick="switchTab('panel-room')">
-          ⚡ Panel Room Check Sheet <span class="badge-count">6</span>
+          ⚡ Panel Room Check Sheet <span class="badge-count">7</span>
         </button>
         <button class="tab-btn" id="tabBatteryWarehouse" onclick="switchTab('battery-warehouse')">
-          🔋 Battery Warehouse Check Sheet <span class="badge-count">7</span>
+          🔋 Battery Warehouse Check Sheet <span class="badge-count">8</span>
         </button>
       </div>
 
       <div class="btn-group">
         <button class="action-btn action-btn-history" onclick="openHistoryModal()">
-          📜 Past Records History
+          🕒 Change History <span class="history-count-pill" id="historyCountBadge">0</span>
         </button>
         <button class="action-btn action-btn-secondary" onclick="markAllOK()">
           ✓ Mark All OK
@@ -839,11 +877,11 @@
         <button class="action-btn action-btn-secondary" onclick="resetCurrentForm()">
           ↺ Reset
         </button>
-        <button class="action-btn action-btn-primary" onclick="window.print()">
+        <button class="action-btn action-btn-primary" onclick="printReport()">
           🖨 Print / Save as PDF
         </button>
-        <button class="action-btn action-btn-success" onclick="saveRecord()">
-          💾 Save Inspection Record
+        <button class="action-btn action-btn-email" onclick="openEmailModal(false)">
+          ✉ Email Report
         </button>
       </div>
     </div>
@@ -867,16 +905,16 @@
         <div>
           <table class="doc-meta-table">
             <tr>
-              <td class="label">Doc No:</td>
-              <td class="val" id="metaDocNo">03-MAINT40-PR-F-01</td>
+              <td class="label">Document No:</td>
+              <td class="val" id="metaDocNo">03-MAINT40-ALL-F-33</td>
             </tr>
             <tr>
-              <td class="label">Rev No:</td>
-              <td class="val" id="metaRevNo">02 (ISO 27001)</td>
+              <td class="label">Version / Date:</td>
+              <td class="val" id="metaRevNo">00/28-11-2026</td>
             </tr>
             <tr>
               <td class="label">Date:</td>
-              <td class="val" id="metaDateDisplay">04-Nov-2026</td>
+              <td class="val" id="metaDateDisplay">01-Dec-2026</td>
             </tr>
             <tr>
               <td class="label">System:</td>
@@ -892,7 +930,7 @@
         <table class="info-grid-table">
           <tr>
             <td class="lbl">Plant / Facility:</td>
-            <td class="val"><input type="text" id="plantFacility" class="input-field" value="ILJIN SM (Amber Enterprises)"></td>
+            <td class="val"><input type="text" id="plantFacility" class="input-field" value="ILJIN SE (Amber Enterprises)"></td>
             <td class="lbl">Routine Date:</td>
             <td class="val">
               <input type="date" id="routineDate" class="input-field" onchange="onDateChange()">
@@ -920,7 +958,7 @@
           </tr>
           <tr>
             <td class="lbl">Plant Location:</td>
-            <td class="val"><input type="text" id="plantLocation" class="input-field" value="ILJIN SM"></td>
+            <td class="val"><input type="text" id="plantLocation" class="input-field" value="ILJIN SE"></td>
             <td class="lbl">Document Ref ID:</td>
             <td class="val">
               <input type="text" id="docRefId" class="input-field" value="CHK-PR-31BF54E5" readonly style="background:#f8fafc; font-family:'JetBrains Mono', monospace; font-weight:600;">
@@ -989,73 +1027,6 @@
         </div>
       </div>
 
-      <!-- 4. Verification, Review & Digital Sign-off -->
-      <div class="section-block">
-        <div class="section-title">4. Verification, Review & Digital Sign-off</div>
-        <div class="sign-section">
-          <!-- Column 1: Inspector -->
-          <div class="sign-col">
-            <div class="sign-header">INSPECTED & SUBMITTED BY (PLANT ENGINEER)</div>
-            <div class="sign-field">
-              <span class="lbl">Name:</span>
-              <input type="text" id="signEngName" class="input-field" placeholder="Enter your name" value="" oninput="document.getElementById('inspectedBy').value=this.value">
-            </div>
-            <div class="sign-field">
-              <span class="lbl">Designation:</span>
-              <input type="text" id="signEngDesignation" class="input-field" placeholder="Enter your designation (e.g. Plant Engineer)" value="">
-            </div>
-            <div class="sign-field">
-              <span class="lbl">Submission Date:</span>
-              <input type="text" id="signEngDate" class="input-field" value="04-Nov-2026">
-            </div>
-            <div class="sign-field">
-              <span class="lbl">Verification:</span>
-              <span style="font-size:10.5px; color:#15803d; font-weight:700;">● Electronically Logged via Amber ITCCM</span>
-            </div>
-
-            <div class="signature-pad-wrapper">
-              <canvas id="canvasEngineer" class="sig-canvas"></canvas>
-              <div class="sig-controls">
-                <span style="color:#64748b;">Draw Inspector Digital Signature</span>
-                <button type="button" class="btn-sig-clear" onclick="clearSignature('canvasEngineer')">Clear</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Column 2: Approver -->
-          <div class="sign-col">
-            <div class="sign-header">REVIEWED & APPROVED BY (IT / PLANT HOD)</div>
-            <div class="sign-field">
-              <span class="lbl">Name:</span>
-              <input type="text" id="signHodName" class="input-field" placeholder="Enter Approver / HOD name" value="">
-            </div>
-            <div class="sign-field">
-              <span class="lbl">Designation:</span>
-              <input type="text" id="signHodDesignation" class="input-field" placeholder="Enter Approver designation (e.g. Plant HOD)" value="">
-            </div>
-            <div class="sign-field">
-              <span class="lbl">Approval Status:</span>
-              <select id="reviewStatusSelect" class="input-field" onchange="updateReviewStatus()">
-                <option value="Awaiting" selected>Awaiting Formal HOD Digital Review</option>
-                <option value="Approved">Formally Approved & Digitally Signed</option>
-              </select>
-            </div>
-            <div class="sign-field">
-              <span class="lbl">Approval Date:</span>
-              <input type="text" id="signHodDate" class="input-field" value="04-Nov-2026">
-            </div>
-
-            <div class="signature-pad-wrapper">
-              <canvas id="canvasHOD" class="sig-canvas"></canvas>
-              <div class="sig-controls">
-                <span style="color:#64748b;">Draw Approver Digital Signature</span>
-                <button type="button" class="btn-sig-clear" onclick="clearSignature('canvasHOD')">Clear</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Confidential Footer -->
       <div class="doc-footer">
         <div>Amber Enterprises India Ltd. | Plant ITCCM Portal</div>
@@ -1069,28 +1040,37 @@
   <!-- Hidden Photo Input -->
   <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
 
-  <!-- Past Records History Modal -->
+  <!-- Change History Modal -->
   <div class="modal-overlay" id="historyModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>📜 Historical Inspection Records & Compliance Archive</h3>
+        <h3>🕒 Change History &amp; Modification Log</h3>
         <button class="modal-close-btn" onclick="closeHistoryModal()">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:12px; color:#64748b; margin-bottom:12px;">
-          The table below lists past inspections saved on this system. You can view, reload, or print any historical inspection report.
-        </p>
+        <div class="history-toolbar">
+          <p style="font-size:12px; color:#64748b;">
+            Tracks when changes are made across checklist fields, item statuses, observations, and report exports.
+          </p>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="historyFilterModule" class="input-field" style="width:auto;" onchange="renderHistoryTable()">
+              <option value="all">All Documents</option>
+              <option value="panel-room">Panel Room (03-MAINT40-ALL-F-33)</option>
+              <option value="battery-warehouse">Battery Warehouse (03-MAINT40-ALL-F-32)</option>
+            </select>
+            <button type="button" class="action-btn action-btn-secondary" onclick="exportChangeHistoryCsv()">⬇ Export CSV</button>
+            <button type="button" class="action-btn action-btn-secondary" style="color:#b91c1c; border-color:#fca5a5;" onclick="clearChangeHistory()">🗑 Clear Log</button>
+          </div>
+        </div>
         <table class="history-table">
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Ref ID</th>
-              <th>Checklist Type</th>
-              <th>Shift</th>
-              <th>Inspector</th>
-              <th>Score</th>
-              <th>Status</th>
-              <th>Action</th>
+              <th style="width:155px;">Timestamp</th>
+              <th style="width:155px;">Document No.</th>
+              <th style="width:130px;">Section / Item</th>
+              <th style="width:120px;">Change</th>
+              <th>Details</th>
+              <th style="width:110px;">Changed By</th>
             </tr>
           </thead>
           <tbody id="historyTableBody">
@@ -1101,18 +1081,73 @@
     </div>
   </div>
 
+  <!-- Email Senior Colleague Modal -->
+  <div class="modal-overlay" id="emailModal">
+    <div class="modal-card modal-compact">
+      <div class="modal-header">
+        <h3>✉ Send Report to Senior Colleague</h3>
+        <button class="modal-close-btn" onclick="closeEmailModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="email-banner" id="emailAfterPrintBanner" style="display:none;">
+          ✓ Print / Save as PDF completed. You can now email the document to your senior colleague.
+        </div>
+        <div class="email-info-note">
+          <strong>Attachment Tip:</strong> Browsers cannot auto-attach local files to email links. Save the report as a <strong>PDF</strong> during print (or click <strong>Download Report (.html)</strong> below), then attach that file in your email client when it opens.
+        </div>
+
+        <div class="email-form-grid">
+          <div class="email-form-group">
+            <label for="emailTo">Senior Colleague Email (To)</label>
+            <input type="email" id="emailTo" class="input-field" placeholder="e.g. senior.hod@ambergroupindia.com">
+          </div>
+          <div class="email-form-group">
+            <label for="emailCc">CC (Optional)</label>
+            <input type="email" id="emailCc" class="input-field" placeholder="e.g. maintenance@ambergroupindia.com">
+          </div>
+        </div>
+
+        <div class="email-form-group">
+          <label for="emailSubject">Subject</label>
+          <input type="text" id="emailSubject" class="input-field">
+        </div>
+
+        <div class="email-form-group">
+          <label for="emailBody">Email Message &amp; Report Summary</label>
+          <textarea id="emailBody" class="email-textarea" rows="9"></textarea>
+        </div>
+
+        <div class="email-checkbox-row">
+          <input type="checkbox" id="autoEmailAfterPrint" checked onchange="toggleAutoEmailPreference()">
+          <label for="autoEmailAfterPrint">Automatically open this email dialog after printing</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="action-btn action-btn-secondary" onclick="downloadPrintableSnapshot()">📄 Download Report (.html)</button>
+          <button type="button" class="action-btn action-btn-secondary" onclick="copyEmailSummary()">📋 Copy Summary</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="action-btn action-btn-secondary" onclick="closeEmailModal()">Close</button>
+          <button type="button" class="action-btn action-btn-primary" onclick="sendViaGmail()">📧 Open in Gmail</button>
+          <button type="button" class="action-btn action-btn-email" onclick="sendViaMailto()">✉ Open Email App</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Notification Toast -->
   <div class="toast" id="toastMessage">Inspection saved!</div>
 
   <script>
-    // EXACT Checkpoints from Excel Sheets 3 & 4
+    // Official Checkpoints & Document Metadata
     const MODULE_DATA = {
       'panel-room': {
         title: 'PANEL ROOM ROUTINE CHECK SHEET',
         checklistTitle: 'PANEL ROOM MAINTENANCE ROUTINE CHECKLIST',
         dept: 'Plant Electrical & Maintenance Dept.',
-        docNo: 'AMB/PR/CHK/31BF54E5-1',
-        revNo: '02 (ISO 27001)',
+        docNo: '03-MAINT40-ALL-F-33',
+        revNo: '00/28-11-2026',
         category: 'Electrical Safety',
         items: [
           {
@@ -1150,6 +1185,13 @@
             task: 'Check For Loose Electrical Connections',
             expected: 'All busbar joints, power lugs, and terminal screws tight',
             severity: 'Critical'
+          },
+          {
+            sno: 7,
+            task: 'Others',
+            expected: 'Any additional observations, remarks, or miscellaneous checks',
+            severity: 'Low',
+            category: 'Others'
           }
         ]
       },
@@ -1157,8 +1199,8 @@
         title: 'BATTERY WAREHOUSE COMPLIANCE CHECK SHEET',
         checklistTitle: 'BATTERY WAREHOUSE SAFETY & ROUTINE CHECKLIST',
         dept: 'Plant Battery Operations & Safety Dept.',
-        docNo: 'AMB/BW/CHK/82AC78F2-2',
-        revNo: '02 (ISO 27001)',
+        docNo: '03-MAINT40-ALL-F-32',
+        revNo: '00/28-11-2026',
         category: 'Warehouse Safety',
         items: [
           {
@@ -1202,95 +1244,104 @@
             task: 'Battery condition check above 180 days',
             expected: 'Periodic OCV health verified, replenishment cycle for aging stock >180 days',
             severity: 'Critical'
+          },
+          {
+            sno: 8,
+            task: 'Others',
+            expected: 'Any additional observations, remarks, or miscellaneous checks',
+            severity: 'Low',
+            category: 'Others'
           }
         ]
       }
     };
 
+    const STATUS_LABELS = {
+      OK: 'OK [√]',
+      NG: 'NG [╳]',
+      NR: 'N/R [∆]',
+      MAINT: 'Maint [□]'
+    };
+
+    const TRACKED_FIELDS = {
+      plantFacility: 'Plant / Facility',
+      routineDate: 'Routine Date',
+      checklistTitle: 'Checklist Title',
+      inspectionShift: 'Inspection Shift',
+      inspectedBy: 'Inspected By (Eng.)',
+      plantLocation: 'Plant Location'
+    };
+
+    const HISTORY_STORAGE_KEY = 'AMBER_CHANGE_HISTORY';
+    const SENIOR_EMAIL_KEY = 'AMBER_SENIOR_EMAIL';
+    const CC_EMAIL_KEY = 'AMBER_CC_EMAIL';
+    const AUTO_EMAIL_KEY = 'AMBER_AUTO_EMAIL_AFTER_PRINT';
+
     // Current State
     let currentModule = 'panel-room';
     let itemStates = {};
+    let docRefIds = {};
     let activeUploadSno = null;
-
-    // Default Seed Past Records (for demoing history feature immediately)
-    const DEFAULT_RECORDS = [
-      {
-        id: 'REC-001',
-        docRefId: 'CHK-31BF54E5',
-        module: 'panel-room',
-        moduleName: 'Panel Room',
-        date: '2026-10-28',
-        displayDate: '28-Oct-2026',
-        shift: 'General / Shift-A',
-        plant: 'ILJIN SM',
-        inspector: 'Manoj Kumar Sharma',
-        scorePassed: '6 (100%)',
-        status: 'COMPLIANT / PASSED',
-        statusClass: 'compliant'
-      },
-      {
-        id: 'REC-002',
-        docRefId: 'CHK-BW-99E412A0',
-        module: 'battery-warehouse',
-        moduleName: 'Battery Warehouse',
-        date: '2026-11-01',
-        displayDate: '01-Nov-2026',
-        shift: 'General / Shift-A',
-        plant: 'ILJIN SM',
-        inspector: 'Manoj Kumar Sharma',
-        scorePassed: '7 (100%)',
-        status: 'COMPLIANT / PASSED',
-        statusClass: 'compliant'
-      },
-      {
-        id: 'REC-003',
-        docRefId: 'CHK-PR-44C118B3',
-        module: 'panel-room',
-        moduleName: 'Panel Room',
-        date: '2026-11-03',
-        displayDate: '03-Nov-2026',
-        shift: 'Shift-B',
-        plant: 'ILJIN SM',
-        inspector: 'Manoj Kumar Sharma',
-        scorePassed: '5 (83%)',
-        status: 'ATTENTION / ISSUES',
-        statusClass: 'attention'
-      }
-    ];
+    let changeHistory = [];
 
     window.addEventListener('DOMContentLoaded', () => {
-      // Set current date
+      // Load persisted change history (starts empty, no seeded database records)
+      try {
+        changeHistory = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+      } catch (e) {
+        changeHistory = [];
+      }
+      updateHistoryCountBadge();
+
+      // Set current date without logging initial setup as a user edit
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('routineDate').value = today;
-      onDateChange();
-
-      // Ensure storage has history records
-      if (!localStorage.getItem('AMBER_INSPECTION_RECORDS')) {
-        localStorage.setItem('AMBER_INSPECTION_RECORDS', JSON.stringify(DEFAULT_RECORDS));
-      }
+      updateDateDisplay(today);
 
       // Initialize default tab
       switchTab('panel-room');
 
-      // Initialize signature pads
-      initSignaturePad('canvasEngineer');
-      initSignaturePad('canvasHOD');
+      // Attach change-tracking listeners to form fields
+      initFieldChangeTracking();
+
+      // Load email preferences
+      const autoPref = localStorage.getItem(AUTO_EMAIL_KEY);
+      document.getElementById('autoEmailAfterPrint').checked = autoPref !== 'false';
     });
+
+    // After printing (via Print button or Ctrl+P), log the print event and offer Email modal
+    window.addEventListener('afterprint', () => {
+      const mod = MODULE_DATA[currentModule];
+      logChange('Report Export', 'Report Printed', `Printed / Saved PDF for ${mod.docNo} (Ref: ${document.getElementById('docRefId').value})`);
+      const autoPref = localStorage.getItem(AUTO_EMAIL_KEY);
+      if (autoPref !== 'false') {
+        openEmailModal(true);
+      }
+    });
+
+    function generateDocRefId(modKey) {
+      const prefix = modKey === 'panel-room' ? 'PR' : 'BW';
+      const hash = Math.random().toString(16).substring(2, 10).toUpperCase();
+      return `CHK-${prefix}-${hash}`;
+    }
+
+    function updateDateDisplay(val) {
+      if (!val) return;
+      const parts = val.split('-');
+      const d = parts.length === 3
+        ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
+        : new Date(val);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const formatted = `${String(d.getDate()).padStart(2, '0')}-${months[d.getMonth()]}-${d.getFullYear()}`;
+
+      document.getElementById('metaDateDisplay').textContent = formatted;
+    }
 
     function onDateChange() {
       const val = document.getElementById('routineDate').value;
-      if (!val) return;
-      const d = new Date(val);
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const formatted = `${String(d.getDate()).padStart(2, '0')}-${months[d.getMonth()]}-${d.getFullYear()}`;
-      
-      document.getElementById('metaDateDisplay').textContent = formatted;
-      document.getElementById('signEngDate').value = formatted;
-      document.getElementById('signHodDate').value = formatted;
-
-      const prefix = currentModule === 'panel-room' ? 'PR' : 'BW';
-      const hash = Math.random().toString(16).substring(2, 8).toUpperCase();
-      document.getElementById('docRefId').value = `CHK-${prefix}-${hash}`;
+      updateDateDisplay(val);
+      docRefIds[currentModule] = generateDocRefId(currentModule);
+      document.getElementById('docRefId').value = docRefIds[currentModule];
     }
 
     function switchTab(modKey) {
@@ -1308,6 +1359,12 @@
       document.getElementById('metaRevNo').textContent = mod.revNo;
       document.getElementById('checklistTitle').value = mod.checklistTitle;
 
+      // Ensure stable Document Ref ID per module
+      if (!docRefIds[modKey]) {
+        docRefIds[modKey] = generateDocRefId(modKey);
+      }
+      document.getElementById('docRefId').value = docRefIds[modKey];
+
       // Initialize item states
       if (!itemStates[modKey]) {
         itemStates[modKey] = {};
@@ -1323,7 +1380,6 @@
 
       renderChecklistTable();
       updateComplianceSummary();
-      onDateChange();
     }
 
     function renderChecklistTable() {
@@ -1335,11 +1391,13 @@
       mod.items.forEach((item) => {
         const state = states[item.sno] || { status: 'OK', observation: '—', action: '—', photo: null };
         const tr = document.createElement('tr');
-        const sevClass = item.severity === 'Critical' ? 'badge-critical' : 'badge-medium';
+        const sevClass = item.severity === 'Critical'
+          ? 'badge-critical'
+          : (item.severity === 'Medium' ? 'badge-medium' : 'badge-low');
 
         tr.innerHTML = `
           <td class="col-num">${item.sno}</td>
-          <td class="col-cat">${mod.category}</td>
+          <td class="col-cat">${escapeHtml(item.category || mod.category)}</td>
           <td class="col-item">
             <div class="item-job">${escapeHtml(item.task)}</div>
             <div class="item-threshold">Expected: ${escapeHtml(item.expected)}</div>
@@ -1356,14 +1414,20 @@
             <span class="badge-severity ${sevClass}">${item.severity}</span>
           </td>
           <td class="col-obs">
-            <input type="text" class="cell-input" value="${escapeHtml(state.observation)}" oninput="updateItemField(${item.sno}, 'observation', this.value)">
+            <input type="text" class="cell-input" value="${escapeHtml(state.observation)}"
+              onfocus="this.dataset.prevValue = this.value"
+              oninput="updateItemField(${item.sno}, 'observation', this.value)"
+              onchange="commitItemFieldChange(${item.sno}, 'observation', this)">
           </td>
           <td class="col-action">
-            <input type="text" class="cell-input" value="${escapeHtml(state.action)}" oninput="updateItemField(${item.sno}, 'action', this.value)">
+            <input type="text" class="cell-input" value="${escapeHtml(state.action)}"
+              onfocus="this.dataset.prevValue = this.value"
+              oninput="updateItemField(${item.sno}, 'action', this.value)"
+              onchange="commitItemFieldChange(${item.sno}, 'action', this)">
           </td>
           <td class="col-photo">
-            ${state.photo ? 
-              `<img src="${state.photo}" class="photo-preview" onclick="triggerPhotoUpload(${item.sno})" title="Click to replace photo">` : 
+            ${state.photo ?
+              `<img src="${state.photo}" class="photo-preview" onclick="triggerPhotoUpload(${item.sno})" title="Click to replace photo">` :
               `<button type="button" class="photo-btn" onclick="triggerPhotoUpload(${item.sno})">+ Attach</button>`
             }
           </td>
@@ -1375,12 +1439,26 @@
     function setItemStatus(sno, newStatus) {
       if (!itemStates[currentModule]) itemStates[currentModule] = {};
       if (!itemStates[currentModule][sno]) itemStates[currentModule][sno] = {};
+      const prevStatus = itemStates[currentModule][sno].status || 'OK';
+
+      if (prevStatus === newStatus) return;
+
       itemStates[currentModule][sno].status = newStatus;
+      logChange(
+        `Checklist Item #${sno}`,
+        'Status Changed',
+        `${STATUS_LABELS[prevStatus] || prevStatus} → ${STATUS_LABELS[newStatus] || newStatus}`
+      );
 
       // Update observation placeholder automatically if NG
       if (newStatus === 'NG' && itemStates[currentModule][sno].observation === '—') {
         itemStates[currentModule][sno].observation = 'Discrepancy observed';
         itemStates[currentModule][sno].action = 'Ticket Raised';
+        logChange(
+          `Checklist Item #${sno}`,
+          'Auto-Flagged Finding',
+          'Observation set to "Discrepancy observed", Action set to "Ticket Raised"'
+        );
       }
 
       renderChecklistTable();
@@ -1392,15 +1470,37 @@
       itemStates[currentModule][sno][field] = val;
     }
 
+    function commitItemFieldChange(sno, field, inputEl) {
+      const prevVal = inputEl.dataset.prevValue !== undefined ? inputEl.dataset.prevValue : '';
+      const newVal = inputEl.value;
+      if (prevVal !== newVal) {
+        const label = field === 'observation' ? 'Observation Updated' : 'Action / Ticket Updated';
+        logChange(
+          `Checklist Item #${sno}`,
+          label,
+          `"${prevVal || '—'}" → "${newVal || '—'}"`
+        );
+        inputEl.dataset.prevValue = newVal;
+      }
+    }
+
     function markAllOK() {
       const mod = MODULE_DATA[currentModule];
+      let changedCount = 0;
       mod.items.forEach(item => {
-        itemStates[currentModule][item.sno].status = 'OK';
-        itemStates[currentModule][item.sno].observation = '—';
-        itemStates[currentModule][item.sno].action = '—';
+        const st = itemStates[currentModule][item.sno];
+        if (st.status !== 'OK' || st.observation !== '—' || st.action !== '—') {
+          changedCount++;
+        }
+        st.status = 'OK';
+        st.observation = '—';
+        st.action = '—';
       });
       renderChecklistTable();
       updateComplianceSummary();
+      if (changedCount > 0) {
+        logChange('Bulk Action', 'Marked All OK', `Verified & reset ${changedCount} item(s) to OK [√]`);
+      }
       showToast('All items verified & marked OK');
     }
 
@@ -1416,10 +1516,9 @@
             photo: null
           };
         });
-        clearSignature('canvasEngineer');
-        clearSignature('canvasHOD');
         renderChecklistTable();
         updateComplianceSummary();
+        logChange('Form Action', 'Checklist Reset', `Reset all items on ${mod.docNo}`);
         showToast('Checklist reset.');
       }
     }
@@ -1459,13 +1558,6 @@
       }
     }
 
-    function updateReviewStatus() {
-      const val = document.getElementById('reviewStatusSelect').value;
-      if (val === 'Approved') {
-        showToast('Inspection approved & signed off by HOD');
-      }
-    }
-
     // Photo Handling
     function triggerPhotoUpload(sno) {
       activeUploadSno = sno;
@@ -1475,139 +1567,90 @@
     function handlePhotoUpload(event) {
       const file = event.target.files[0];
       if (!file || !activeUploadSno) return;
+      const sno = activeUploadSno;
+      const hadPhoto = Boolean(itemStates[currentModule][sno].photo);
       const reader = new FileReader();
       reader.onload = function(e) {
-        itemStates[currentModule][activeUploadSno].photo = e.target.result;
+        itemStates[currentModule][sno].photo = e.target.result;
         renderChecklistTable();
+        logChange(
+          `Checklist Item #${sno}`,
+          hadPhoto ? 'Photo Replaced' : 'Photo Attached',
+          `File: ${file.name}`
+        );
         showToast('Photo evidence attached');
       };
       reader.readAsDataURL(file);
       event.target.value = '';
     }
 
-    // Canvas Signatures
-    const signaturePads = {};
-
-    function initSignaturePad(canvasId) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-
-      const ctx = canvas.getContext('2d');
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = (rect.width || 480) * 2;
-      canvas.height = (rect.height || 85) * 2;
-      ctx.scale(2, 2);
-      ctx.strokeStyle = '#0f2744';
-      ctx.lineWidth = 2.2;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      let drawing = false;
-
-      function getPos(e) {
-        const r = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-          x: clientX - r.left,
-          y: clientY - r.top
-        };
-      }
-
-      function startDraw(e) {
-        drawing = true;
-        const pos = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-        e.preventDefault();
-      }
-
-      function moveDraw(e) {
-        if (!drawing) return;
-        const pos = getPos(e);
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-        e.preventDefault();
-      }
-
-      function endDraw() {
-        drawing = false;
-      }
-
-      canvas.addEventListener('mousedown', startDraw);
-      canvas.addEventListener('mousemove', moveDraw);
-      window.addEventListener('mouseup', endDraw);
-
-      canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', moveDraw, { passive: false });
-      window.addEventListener('touchend', endDraw);
-
-      signaturePads[canvasId] = { canvas, ctx };
-    }
-
-    function clearSignature(canvasId) {
-      const pad = signaturePads[canvasId];
-      if (!pad) return;
-      pad.ctx.clearRect(0, 0, pad.canvas.width, pad.canvas.height);
-    }
-
-    // Save Record to Local History
-    function saveRecord() {
-      const dateVal = document.getElementById('routineDate').value;
-      const refId = document.getElementById('docRefId').value;
-      const modName = currentModule === 'panel-room' ? 'Panel Room' : 'Battery Warehouse';
-      const statusBadge = document.getElementById('complianceStatusBadge');
-      
-      const newRecord = {
-        id: 'REC-' + Date.now().toString().slice(-5),
-        docRefId: refId,
-        module: currentModule,
-        moduleName: modName,
-        date: dateVal,
-        displayDate: document.getElementById('metaDateDisplay').textContent,
-        shift: document.getElementById('inspectionShift').value,
-        plant: document.getElementById('plantFacility').value,
-        inspector: document.getElementById('inspectedBy').value,
-        scorePassed: document.getElementById('scorePassed').textContent,
-        status: statusBadge.textContent,
-        statusClass: statusBadge.classList.contains('compliant') ? 'compliant' : (statusBadge.classList.contains('noncompliant') ? 'noncompliant' : 'attention'),
-        itemStates: JSON.parse(JSON.stringify(itemStates[currentModule]))
-      };
-
-      const existing = JSON.parse(localStorage.getItem('AMBER_INSPECTION_RECORDS') || '[]');
-      existing.unshift(newRecord);
-      localStorage.setItem('AMBER_INSPECTION_RECORDS', JSON.stringify(existing));
-
-      showToast(`Inspection ${refId} saved to Past Records!`);
-    }
-
-    // History Modal Functions
-    function openHistoryModal() {
-      const records = JSON.parse(localStorage.getItem('AMBER_INSPECTION_RECORDS') || '[]');
-      const tbody = document.getElementById('historyTableBody');
-      tbody.innerHTML = '';
-
-      if (records.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:16px; color:#64748b;">No past records found.</td></tr>';
-      } else {
-        records.forEach((rec, idx) => {
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td><strong>${rec.displayDate || rec.date}</strong></td>
-            <td><code style="font-family:'JetBrains Mono'; font-weight:600; color:#0f2744;">${rec.docRefId}</code></td>
-            <td>${rec.moduleName}</td>
-            <td>${rec.shift}</td>
-            <td>${rec.inspector}</td>
-            <td><strong>${rec.scorePassed}</strong></td>
-            <td><span class="status-badge ${rec.statusClass}">${rec.status}</span></td>
-            <td>
-              <button class="btn-view-record" onclick="loadPastRecord('${rec.id}')">View / Load</button>
-            </td>
-          `;
-          tbody.appendChild(tr);
+    // Track General Facility Field Changes
+    function initFieldChangeTracking() {
+      Object.keys(TRACKED_FIELDS).forEach(fieldId => {
+        const el = document.getElementById(fieldId);
+        if (!el) return;
+        el.dataset.prevValue = el.value;
+        el.addEventListener('focus', () => {
+          el.dataset.prevValue = el.value;
         });
-      }
+        el.addEventListener('change', () => {
+          const prevVal = el.dataset.prevValue || '';
+          const newVal = el.value || '';
+          if (prevVal !== newVal) {
+            logChange('Facility Details', TRACKED_FIELDS[fieldId], `"${prevVal || '—'}" → "${newVal || '—'}"`);
+            el.dataset.prevValue = newVal;
+          }
+        });
+      });
+    }
 
+    // Change History Log Functions
+    function formatLogTimestamp(dateObj) {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mmm = months[dateObj.getMonth()];
+      const yyyy = dateObj.getFullYear();
+      const hh = String(dateObj.getHours()).padStart(2, '0');
+      const mm = String(dateObj.getMinutes()).padStart(2, '0');
+      const ss = String(dateObj.getSeconds()).padStart(2, '0');
+      return `${dd}-${mmm}-${yyyy} ${hh}:${mm}:${ss}`;
+    }
+
+    function logChange(section, action, details, modKey = currentModule) {
+      const mod = MODULE_DATA[modKey];
+      const user = (document.getElementById('inspectedBy').value || 'Current User').trim();
+      const entry = {
+        id: 'CHG-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        timestamp: formatLogTimestamp(new Date()),
+        module: modKey,
+        moduleName: modKey === 'panel-room' ? 'Panel Room' : 'Battery Warehouse',
+        docNo: mod.docNo,
+        section,
+        action,
+        details,
+        user
+      };
+      changeHistory.unshift(entry);
+      if (changeHistory.length > 300) {
+        changeHistory = changeHistory.slice(0, 300);
+      }
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(changeHistory));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+      updateHistoryCountBadge();
+    }
+
+    function updateHistoryCountBadge() {
+      const badge = document.getElementById('historyCountBadge');
+      if (badge) {
+        badge.textContent = changeHistory.length;
+      }
+    }
+
+    function openHistoryModal() {
+      renderHistoryTable();
       document.getElementById('historyModal').classList.add('open');
     }
 
@@ -1615,27 +1658,319 @@
       document.getElementById('historyModal').classList.remove('open');
     }
 
-    function loadPastRecord(recordId) {
-      const records = JSON.parse(localStorage.getItem('AMBER_INSPECTION_RECORDS') || '[]');
-      const target = records.find(r => r.id === recordId);
-      if (!target) return;
+    function renderHistoryTable() {
+      const filter = document.getElementById('historyFilterModule').value;
+      const tbody = document.getElementById('historyTableBody');
+      tbody.innerHTML = '';
 
-      switchTab(target.module);
-      document.getElementById('routineDate').value = target.date;
-      document.getElementById('metaDateDisplay').textContent = target.displayDate;
-      document.getElementById('docRefId').value = target.docRefId;
-      document.getElementById('inspectionShift').value = target.shift;
-      document.getElementById('plantFacility').value = target.plant;
-      document.getElementById('inspectedBy').value = target.inspector;
+      const filtered = filter === 'all'
+        ? changeHistory
+        : changeHistory.filter(item => item.module === filter);
 
-      if (target.itemStates) {
-        itemStates[target.module] = target.itemStates;
-        renderChecklistTable();
-        updateComplianceSummary();
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:#64748b;">No changes recorded yet. Edit any checklist item, field, or print/email the report to see the change log here.</td></tr>';
+        return;
       }
 
-      closeHistoryModal();
-      showToast(`Loaded record ${target.docRefId} (${target.displayDate})`);
+      filtered.forEach(entry => {
+        const tr = document.createElement('tr');
+        let badgeClass = 'badge-log';
+        if (entry.action.includes('NG') || entry.action.includes('Reset') || entry.action.includes('Cleared')) {
+          badgeClass = 'badge-log warn';
+        } else if (entry.action.includes('Printed') || entry.action.includes('Email') || entry.action.includes('Marked All OK')) {
+          badgeClass = 'badge-log success';
+        }
+
+        tr.innerHTML = `
+          <td style="font-family:'JetBrains Mono', monospace; font-size:11px; white-space:nowrap;">${escapeHtml(entry.timestamp)}</td>
+          <td>
+            <div style="font-weight:700; color:#0f2744; font-family:'JetBrains Mono', monospace; font-size:11px;">${escapeHtml(entry.docNo)}</div>
+            <div style="font-size:10.5px; color:#64748b;">${escapeHtml(entry.moduleName)}</div>
+          </td>
+          <td style="font-weight:600; color:#334155;">${escapeHtml(entry.section)}</td>
+          <td><span class="${badgeClass}">${escapeHtml(entry.action)}</span></td>
+          <td style="color:#0f172a;">${escapeHtml(entry.details)}</td>
+          <td style="color:#475569;">${escapeHtml(entry.user)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function clearChangeHistory() {
+      if (changeHistory.length === 0) {
+        showToast('Change history is already empty.');
+        return;
+      }
+      if (confirm('Clear all change history entries?')) {
+        changeHistory = [];
+        localStorage.removeItem(HISTORY_STORAGE_KEY);
+        updateHistoryCountBadge();
+        renderHistoryTable();
+        showToast('Change history cleared.');
+      }
+    }
+
+    function exportChangeHistoryCsv() {
+      if (changeHistory.length === 0) {
+        showToast('No change history entries to export.');
+        return;
+      }
+      const headers = ['Timestamp', 'Document No', 'Checklist', 'Section / Item', 'Change', 'Details', 'Changed By'];
+      const csvEscape = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+      const rows = [
+        headers.join(','),
+        ...changeHistory.map(e => [
+          e.timestamp,
+          e.docNo,
+          e.moduleName,
+          e.section,
+          e.action,
+          e.details,
+          e.user
+        ].map(csvEscape).join(','))
+      ];
+      const blob = new Blob([rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Amber_Change_History_${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Change history exported as CSV.');
+    }
+
+    // Print & Email Senior Colleague Functions
+    function printReport() {
+      window.print();
+    }
+
+    function toggleAutoEmailPreference() {
+      const checked = document.getElementById('autoEmailAfterPrint').checked;
+      localStorage.setItem(AUTO_EMAIL_KEY, checked ? 'true' : 'false');
+    }
+
+    function buildReportEmailContent() {
+      const mod = MODULE_DATA[currentModule];
+      const modName = currentModule === 'panel-room' ? 'Panel Room Routine Check Sheet' : 'Battery Warehouse Check Sheet';
+      const plant = document.getElementById('plantFacility').value || 'N/A';
+      const location = document.getElementById('plantLocation').value || 'N/A';
+      const dateStr = document.getElementById('metaDateDisplay').textContent;
+      const shift = document.getElementById('inspectionShift').value;
+      const inspector = document.getElementById('inspectedBy').value || 'Not specified';
+      const refId = document.getElementById('docRefId').value;
+      const statusText = document.getElementById('complianceStatusBadge').textContent;
+      const total = document.getElementById('scoreTotal').textContent;
+      const passed = document.getElementById('scorePassed').textContent;
+      const issues = document.getElementById('scoreIssues').textContent;
+      const pending = document.getElementById('scorePending').textContent;
+
+      const subject = `[Amber ITCCM] ${modName} (${mod.docNo}) - ${dateStr} - ${statusText}`;
+
+      const states = itemStates[currentModule] || {};
+      const attentionLines = [];
+      mod.items.forEach(item => {
+        const st = states[item.sno] || { status: 'OK', observation: '—', action: '—' };
+        if (st.status !== 'OK' || (st.observation && st.observation !== '—')) {
+          attentionLines.push(
+            `  - #${item.sno} [${STATUS_LABELS[st.status] || st.status}] ${item.task}\n` +
+            `    Observation: ${st.observation || '—'} | Action: ${st.action || '—'}`
+          );
+        }
+      });
+
+      const lines = [
+        'Dear Sir/Ma\'am,',
+        '',
+        `Please find attached the ${modName} report for your review.`,
+        '',
+        '--- DOCUMENT & FACILITY SUMMARY ---',
+        `Document No.     : ${mod.docNo}`,
+        `Version / Date   : ${mod.revNo}`,
+        `Document Ref ID  : ${refId}`,
+        `Plant / Facility : ${plant} (${location})`,
+        `Routine Date     : ${dateStr} | Shift: ${shift}`,
+        `Inspected By     : ${inspector}`,
+        `Compliance Status: ${statusText}`,
+        '',
+        '--- AUDIT SCORE ---',
+        `Total Checks: ${total} | Verified OK: ${passed} | Issues (NG): ${issues} | Pending/N/R: ${pending}`,
+        ''
+      ];
+
+      if (attentionLines.length > 0) {
+        lines.push('--- ITEMS REQUIRING ATTENTION / OBSERVATIONS ---');
+        lines.push(...attentionLines);
+        lines.push('');
+      } else {
+        lines.push('All inspection checkpoints passed within approved thresholds.');
+        lines.push('');
+      }
+
+      lines.push('Regards,');
+      lines.push(inspector);
+
+      return { subject, body: lines.join('\n') };
+    }
+
+    function openEmailModal(fromPrint = false) {
+      document.getElementById('emailAfterPrintBanner').style.display = fromPrint ? 'block' : 'none';
+      document.getElementById('emailTo').value = localStorage.getItem(SENIOR_EMAIL_KEY) || '';
+      document.getElementById('emailCc').value = localStorage.getItem(CC_EMAIL_KEY) || '';
+
+      const { subject, body } = buildReportEmailContent();
+      document.getElementById('emailSubject').value = subject;
+      document.getElementById('emailBody').value = body;
+
+      document.getElementById('emailModal').classList.add('open');
+    }
+
+    function closeEmailModal() {
+      document.getElementById('emailModal').classList.remove('open');
+    }
+
+    function saveEmailRecipients() {
+      const to = document.getElementById('emailTo').value.trim();
+      const cc = document.getElementById('emailCc').value.trim();
+      if (to) localStorage.setItem(SENIOR_EMAIL_KEY, to);
+      if (cc) localStorage.setItem(CC_EMAIL_KEY, cc);
+      else localStorage.removeItem(CC_EMAIL_KEY);
+      return { to, cc };
+    }
+
+    function downloadPrintableSnapshot() {
+      const mod = MODULE_DATA[currentModule];
+      const sheet = document.querySelector('.document-sheet');
+      const clone = sheet.cloneNode(true);
+
+      // Bake input & select values into static readable spans
+      const origInputs = sheet.querySelectorAll('input, select');
+      const cloneInputs = clone.querySelectorAll('input, select');
+      origInputs.forEach((origEl, idx) => {
+        const targetEl = cloneInputs[idx];
+        if (!targetEl) return;
+        const val = origEl.tagName === 'SELECT'
+          ? origEl.options[origEl.selectedIndex].text
+          : origEl.value;
+        const span = document.createElement('span');
+        span.textContent = val || '—';
+        span.style.fontFamily = origEl.style.fontFamily || 'inherit';
+        span.style.fontWeight = origEl.style.fontWeight || '500';
+        targetEl.parentNode.replaceChild(span, targetEl);
+      });
+
+      // Remove interactive controls in snapshot
+      clone.querySelectorAll('.photo-btn').forEach(el => el.remove());
+      clone.querySelectorAll('.toggle-btn:not(.active)').forEach(el => el.remove());
+
+      const pageCss = document.querySelector('style').innerHTML;
+      const snapshotHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeHtml(mod.title)} - ${escapeHtml(mod.docNo)}</title>
+  <style>${pageCss}
+    body { background: #ffffff; padding: 16px; }
+    .toggle-btn.active { display: inline-block; padding: 2px 8px; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    ${clone.outerHTML}
+  </div>
+</body>
+</html>`;
+
+      const dateVal = document.getElementById('routineDate').value || new Date().toISOString().split('T')[0];
+      const safeName = currentModule === 'panel-room' ? 'Panel_Room' : 'Battery_Warehouse';
+      const fileName = `Amber_${safeName}_${mod.docNo}_${dateVal}.html`;
+
+      const blob = new Blob([snapshotHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      logChange('Report Export', 'Report Downloaded', `Downloaded attachable report file: ${fileName}`);
+      showToast(`Downloaded ${fileName} — ready to attach in email!`);
+    }
+
+    function sendViaMailto() {
+      const { to, cc } = saveEmailRecipients();
+      if (!to) {
+        document.getElementById('emailTo').focus();
+        showToast("Please enter your senior colleague's email address.");
+        return;
+      }
+
+      const subject = document.getElementById('emailSubject').value.trim();
+      let body = document.getElementById('emailBody').value;
+      if (body.length > 1750) {
+        body = body.slice(0, 1750) + '\n\n[Summary trimmed for email URL limit — attach the saved PDF report.]';
+      }
+
+      const params = [];
+      if (cc) params.push('cc=' + encodeURIComponent(cc));
+      params.push('subject=' + encodeURIComponent(subject));
+      params.push('body=' + encodeURIComponent(body));
+
+      const mailtoUrl = `mailto:${encodeURIComponent(to)}?${params.join('&')}`;
+      const link = document.createElement('a');
+      link.href = mailtoUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      logChange('Report Export', 'Email Opened (Mail App)', `Prepared email to ${to}${cc ? ` (CC: ${cc})` : ''}`);
+      showToast(`Opening email app for ${to}. Remember to attach your saved PDF!`);
+    }
+
+    function sendViaGmail() {
+      const { to, cc } = saveEmailRecipients();
+      if (!to) {
+        document.getElementById('emailTo').focus();
+        showToast("Please enter your senior colleague's email address.");
+        return;
+      }
+
+      const subject = document.getElementById('emailSubject').value.trim();
+      const body = document.getElementById('emailBody').value;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&cc=${encodeURIComponent(cc)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      window.open(gmailUrl, '_blank', 'noopener');
+      logChange('Report Export', 'Email Opened (Gmail)', `Prepared Gmail compose to ${to}${cc ? ` (CC: ${cc})` : ''}`);
+      showToast(`Opened Gmail compose for ${to}. Remember to attach your saved PDF!`);
+    }
+
+    function copyEmailSummary() {
+      const subject = document.getElementById('emailSubject').value.trim();
+      const body = document.getElementById('emailBody').value;
+      const fullText = `Subject: ${subject}\n\n${body}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(() => {
+          showToast('Email subject & summary copied to clipboard!');
+        }).catch(() => fallbackCopyText(fullText));
+      } else {
+        fallbackCopyText(fullText);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Email subject & summary copied to clipboard!');
     }
 
     function showToast(msg) {
